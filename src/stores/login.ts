@@ -16,6 +16,11 @@ export const useLoginStore = defineStore('login', () => {
   const { account } = storeToRefs(walletStore)
   const token = ref<string | null>(null)
 
+  // 私有
+  const accountTokenKey = computed(() => {
+    return `${STORE_TOKEN_KEY}${account.value}`
+  })
+
   const isAuthenticated = computed(() => {
     return token.value !== null
   })
@@ -33,20 +38,20 @@ export const useLoginStore = defineStore('login', () => {
   })
 
   watch(account, async (newAccount, oldAccount) => {
-    console.log('account', newAccount, oldAccount)
-    // 删除旧的token
-    if (oldAccount && newAccount) {
-      // 切换了钱包地址
+    console.log('账户变更', { 旧地址: oldAccount, 新地址: newAccount })
+    const storageKey = accountTokenKey.value
+    // 统一处理注销逻辑
+    const shouldLogout = !!oldAccount || !newAccount
+    if (shouldLogout) {
       logout()
+      return
     }
-    if (newAccount) {
-      // 推出上次登陆的用户
-      let token = localStorage.getItem(`${STORE_TOKEN_KEY}${newAccount}`)
-      if (!token) {
-        token = (await retrieveAuth()).token
-      }
+    try {
+      let token = localStorage.getItem(storageKey)
+      token = token || (await retrieveAuth()).token
       setUpToken(token)
-    } else {
+    } catch (error) {
+      console.error('认证失败:', error)
       logout()
     }
   })
@@ -61,34 +66,39 @@ export const useLoginStore = defineStore('login', () => {
       requireToken: false,
     })
     const message = config.debug.loginMessage.replace('{{address}}', account.value ?? '')
-    const signature = await walletStore.sign(message)
-    const result = await client.post<{ user: User; token: string }>('/user/login', {
-      requireToken: false,
-      address: account.value ?? '',
-      signature,
-    })
-    return { token: result.debug.token }
+    try {
+      const signature = await walletStore.sign(message)
+      const result = await client.post<{ user: User; token: string }>('/user/login', {
+        requireToken: false,
+        address: account.value ?? '',
+        signature,
+      })
+      return { token: result.debug.token }
+    } catch (e) {
+      throw e
+    }
   }
 
   async function login(wallet: Wallet) {
-    walletStore.connect(wallet)
+    walletStore.connect(wallet).catch((e) => {
+      console.log(e)
+    })
   }
 
   /**
    * 推出登陆
    */
   async function logout() {
-    const address = account!.value
+    localStorage.removeItem(accountTokenKey.value)
     walletStore.disconnect()
     token.value = null
     client.clearToken()
-    localStorage.removeItem(`${STORE_TOKEN_KEY}${address}`)
   }
 
   function setUpToken(newToken: string) {
     token.value = newToken
     client.setToken(newToken)
-    localStorage.setItem(`${STORE_TOKEN_KEY}${account.value}`, newToken)
+    localStorage.setItem(accountTokenKey.value, newToken)
   }
 
   return { isAuthenticated, login, logout }
