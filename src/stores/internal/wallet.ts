@@ -27,10 +27,10 @@ export const useWalletStore = defineStore('wallet', () => {
   let currentChainNamespace: ChainNamespace = 'eip155'
 
   const metadata = {
-    name: 'My Website',
-    description: 'My Website description',
-    url: 'http://localhost:5173', // url must match your domain & subdomain
-    icons: ['https://avatars.mywebsite.com/'],
+    name: import.meta.env.VITE_REOWN_NAME || 'Website',
+    description: import.meta.env.VITE_REOWN_DESCRIPTION || 'Website description',
+    url: import.meta.env.VITE_REOWN_URL || 'http://localhost:5173',
+    icons: [import.meta.env.VITE_REOWN_ICON || 'https://avatars.mywebsite.com/'],
   }
 
   const appKit = createAppKit({
@@ -55,7 +55,6 @@ export const useWalletStore = defineStore('wallet', () => {
 
   appKit.subscribeEvents((events) => {})
   appKit.subscribeNetwork((network) => {
-    console.log(network)
     if (network.caipNetworkId?.includes('eip155')) {
       currentChainNamespace = 'eip155'
     }
