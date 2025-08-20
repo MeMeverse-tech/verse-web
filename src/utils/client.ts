@@ -14,7 +14,7 @@ interface RequestConfig extends AxiosRequestConfig {
 }
 
 // 响应数据接口
-interface ApiResponse<T = any> {
+export interface ApiResponse<T = any> {
   code: number
   debug: T
   message: string

@@ -4,10 +4,13 @@
 </template>
 
 <script setup lang="ts">
-import { useWalletStore } from '@/stores/wallet'
+import { useLoginStore } from '@/stores/login'
+import { useWalletStore } from '@/stores/internal/wallet'
 import { client } from '@/utils/client'
 import { onMounted, onUnmounted, ref } from 'vue'
 const walletStore = useWalletStore()
+
+const loginStore = useLoginStore()
 const { unmount, request } = client.bindComponent('index')
 
 onMounted(async () => {
@@ -24,6 +27,7 @@ onUnmounted(() => {
 
 const handleDisconnect = async () => {
   try {
+    loginStore.logout()
     await walletStore.disconnect()
     console.log('钱包已断开连接')
   } catch (error) {
