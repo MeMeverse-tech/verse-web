@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia'
 import { createAppKit } from '@reown/appkit'
-import { BrowserProvider } from 'ethers'
 import { EthersAdapter } from '@reown/appkit-adapter-ethers'
 import {
   mainnet,
