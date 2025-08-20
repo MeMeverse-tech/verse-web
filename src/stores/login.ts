@@ -1,8 +1,7 @@
 import { defineStore, storeToRefs } from 'pinia'
 import { client, type ApiResponse } from '@/utils/client'
 import { computed, ref, watch } from 'vue'
-import { useWalletStore } from '@/stores/internal/wallet'
-import type { Wallet } from '@reown/appkit-wallet-button'
+import { useWalletStore, type Wallet } from '@/stores/internal/wallet'
 
 const STORE_TOKEN_KEY = 'token'
 
@@ -79,7 +78,7 @@ export const useLoginStore = defineStore('login', () => {
    * 推出登陆
    */
   async function logout() {
-    let address = account!.value
+    const address = account!.value
     walletStore.disconnect()
     token.value = null
     client.clearToken()

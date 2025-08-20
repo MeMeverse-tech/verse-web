@@ -38,6 +38,8 @@ export const useWalletStore = defineStore('wallet', () => {
     walletProvider = providers['eip155']
   })
 
+  appKit.subscribeEvents((events) => {})
+
   const connector = createAppKitWalletButton()
   connector.subscribeIsReady(({ isReady }) => {
     isReadyConnect.value = isReady
@@ -50,12 +52,6 @@ export const useWalletStore = defineStore('wallet', () => {
     return signature
   }
 
-  async function callContract(abi: string, address: string, method: string, params: any[]) {
-    const contract = new Contract(address, abi)
-    const result = await contract[method](...params)
-    return result
-  }
-
   function connect(wallet: Wallet) {
     return connector.connect(wallet)
   }
@@ -66,3 +62,5 @@ export const useWalletStore = defineStore('wallet', () => {
 
   return { isReadyConnect, connect, sign, disconnect, account }
 })
+
+export type { Wallet }
