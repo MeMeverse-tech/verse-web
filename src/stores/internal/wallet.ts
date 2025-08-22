@@ -7,6 +7,7 @@ import {
   bsc,
   type AppKitNetwork,
   type ChainNamespace,
+  defineChain,
 } from '@reown/appkit/networks'
 import type { Wallet } from '@reown/appkit-wallet-button'
 import { createAppKitWalletButton } from '@reown/appkit-wallet-button'
@@ -32,13 +33,38 @@ export const useWalletStore = defineStore('wallet', () => {
     icons: [import.meta.env.VITE_REOWN_ICON || 'https://avatars.mywebsite.com/'],
   }
 
+  const local = defineChain({
+    id: 1337,
+    caipNetworkId: 'eip155:1337',
+    chainNamespace: 'eip155',
+    name: 'Local Network',
+    nativeCurrency: {
+      decimals: 18,
+      name: 'Ether',
+      symbol: 'ETH',
+    },
+    rpcUrls: {
+      default: {
+        http: ['127.0.0.1:8545'],
+      },
+    },
+  })
+
   const appKit = createAppKit({
     adapters: [new EthersAdapter()],
-    networks: [mainnet, bsc, bscTestnet],
+    networks: [mainnet, bsc, bscTestnet, local],
     metadata,
     projectId: import.meta.env.VITE_REOWN_PROJECTID,
     features: {
       analytics: true,
+      legalCheckbox: false,
+      connectMethodsOrder: ['wallet'],
+      allWallets: false,
+    },
+    enableWalletConnect: false,
+    enableWalletGuide: false,
+    themeVariables: {
+      '--w3m-border-radius-master': '2px',
     },
   })
 
@@ -74,6 +100,7 @@ export const useWalletStore = defineStore('wallet', () => {
 
   function switchNetwork(networkId: number) {
     const network = SUPPORTED_NETWORKS[networkId]
+    console.log(network.nativeCurrency.symbol)
     return appKit.switchNetwork(network)
   }
 
@@ -81,7 +108,11 @@ export const useWalletStore = defineStore('wallet', () => {
     return appKit.disconnect()
   }
 
-  return { connect, sign, disconnect, account, switchNetwork }
+  function getProvider(): ProviderType {
+    return providerTypes[currentChainNamespace]
+  }
+
+  return { connect, sign, disconnect, account, switchNetwork, getProvider }
 })
 
 export type { Wallet }
