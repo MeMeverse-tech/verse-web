@@ -5,14 +5,12 @@
 </template>
 
 <script setup lang="ts">
-import { useLoginStore } from '@/stores/login'
-import { useWalletStore } from '@/stores/internal/wallet'
+import { useWalletStore } from '@/stores/wallet'
 import { client } from '@/utils/client'
 import { onMounted, onUnmounted, ref } from 'vue'
 import type { ContractParams } from '@/stores/internal/providerType'
 const walletStore = useWalletStore()
 
-const loginStore = useLoginStore()
 const { unmount, request } = client.bindComponent('index')
 
 onMounted(async () => {
@@ -29,22 +27,22 @@ onUnmounted(() => {
 
 const callContract = async () => {
   const params: ContractParams = {
-    address: '0x5FC8d32690cc91D4c39d9d3abcBD16989F875707',
+    address: '0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512',
     methodName: 'add',
-    args: ['10', '2'],
+    args: ['101', '2'],
     abi: (await import('@/const/abi/Math.json')).abi,
   }
-  try {
-    const result = await walletStore.getProvider().callContract(params)
-    console.log(result)
-  } catch (error: any) {
-    console.log(error.reason)
+  const result = await walletStore.getProvider().callContract<BigInt>(params)
+  if (result.hasError) {
+    console.log(result.error)
+  } else {
+    console.log(result.data?.toString())
   }
 }
 
 const handleDisconnect = async () => {
   try {
-    loginStore.logout()
+    await walletStore.disconnect()
     console.log('钱包已断开连接')
   } catch (error) {
     console.error('断开连接失败:', error)

@@ -1,7 +1,7 @@
 import { defineStore, storeToRefs } from 'pinia'
 import { client, type ApiResponse } from '@/utils/client'
 import { computed, ref, watch } from 'vue'
-import { useWalletStore, type Wallet } from '@/stores/internal/wallet'
+import { useWalletStore, type Wallet } from '@/stores/wallet'
 
 const STORE_TOKEN_KEY = 'token'
 

@@ -12,8 +12,8 @@ import {
 import type { Wallet } from '@reown/appkit-wallet-button'
 import { createAppKitWalletButton } from '@reown/appkit-wallet-button'
 import { ref } from 'vue'
-import type { ProviderType } from './providerType'
-import { Eip155Provider } from './eip155Provider'
+import type { ProviderType } from './internal/providerType'
+import { Eip155Provider } from './internal/eip155Provider'
 
 const SUPPORTED_NETWORKS: Record<number, AppKitNetwork> = {
   [mainnet.id]: mainnet,

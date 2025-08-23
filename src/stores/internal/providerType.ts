@@ -1,3 +1,24 @@
+export class Result<T> {
+  public readonly data: T | null
+  public readonly error: string | null
+
+  constructor(data: T | null, error?: any) {
+    this.data = data
+    if (error) {
+      if (typeof error === 'string') {
+        this.error = error
+      } else {
+        this.error = error.reason || error.message || error.error || 'Unknown error'
+      }
+    } else {
+      this.error = null
+    }
+  }
+
+  public get hasError(): boolean {
+    return this.error !== null
+  }
+}
 /**
  * 合约参数
  */
@@ -22,5 +43,5 @@ export interface ProviderType {
    * @param params 合约参数
    * @returns 返回值
    */
-  callContract(params: ContractParams): Promise<{}>
+  callContract<T>(params: ContractParams): Promise<Result<T>>
 }

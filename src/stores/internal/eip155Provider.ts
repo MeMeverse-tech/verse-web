@@ -1,5 +1,5 @@
 import { BrowserProvider, Contract } from 'ethers'
-import type { ProviderType, ContractParams } from './providerType'
+import { type ProviderType, type ContractParams, Result } from './providerType'
 
 export class Eip155Provider implements ProviderType {
   private readonly provider: BrowserProvider
@@ -26,14 +26,17 @@ export class Eip155Provider implements ProviderType {
    * @param abi abi
    * @returns 调用结果
    */
-  async callContract(params: ContractParams): Promise<any> {
-    console.log('调用合约')
+  async callContract<T>(params: ContractParams): Promise<Result<T>> {
     if (!(await this.isValidContract(params.address))) {
-      throw new Error('无效合约地址')
+      return new Result<T>(null, '无效合约地址')
     }
     const signer = await this.provider.getSigner()
     const contract = new Contract(params.address, params.abi, signer)
     // 动态调用方法
-    return contract[params.methodName](...params.args)
+    try {
+      return new Result<T>(await contract[params.methodName](...params.args), null)
+    } catch (error) {
+      return new Result<T>(null, error)
+    }
   }
 }
