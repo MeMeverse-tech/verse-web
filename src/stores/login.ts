@@ -11,13 +11,19 @@ export interface User {
   readonly nickname: string
 }
 
+export interface Session {
+  readonly user: User
+  readonly token: string
+}
+
 export const useLoginStore = defineStore('login', () => {
   const walletStore = useWalletStore()
   const { account } = storeToRefs(walletStore)
-  const token = ref<string | null>(null)
+  // const token = ref<string | null>(null)
+  const currentSession = ref<Session | null>(null)
 
   // 优化后的计算属性
-  const isAuthenticated = computed(() => !!token.value)
+  const isAuthenticated = computed(() => !!currentSession.value?.token)
 
   client.addInterceptor('response', 'login', (response: any) => {
     const apiResponse = response.data as ApiResponse
@@ -41,8 +47,13 @@ export const useLoginStore = defineStore('login', () => {
     }
     try {
       let token = tokenManager.get()
-      token = token || (await retrieveAuth()).token
-      setUpToken(token)
+      if (token) {
+        setUpToken(token)
+        await getUser(token)
+      } else {
+        token = token || (await retrieveAuth()).token
+        setUpToken(token)
+      }
     } catch (error) {
       console.error('认证失败:', error)
       logout()
@@ -62,20 +73,33 @@ export const useLoginStore = defineStore('login', () => {
 
     const message = config.debug.loginMessage.replace('{{address}}', account.value ?? '')
 
-    const signature = await walletStore.sign(message)
-    const result = await client.post<{ user: User; token: string }>('/user/login', {
+    const signature = await walletStore.getProvider().signMessage(message)
+    const result = await client.post<Session>('/user/login', {
       requireToken: false,
       address: account.value ?? '',
       signature,
     })
+    currentSession.value = result.debug
 
     return { token: result.debug.token }
   }
 
-  async function login(wallet: Wallet) {
-    walletStore.connect(wallet).catch((e) => {
-      console.log(e)
-    })
+  /**
+   * 获取用户信息
+   * @returns User
+   */
+  async function getUser(token: string): Promise<User | null> {
+    if (currentSession.value) {
+      return currentSession.value.user
+    }
+    try {
+      const result = await client.post<User>('/user/token')
+      currentSession.value = { user: result.debug, token: token }
+      return result.debug
+    } catch (e) {
+      console.error('获取用户信息失败', e)
+      return null
+    }
   }
 
   /**
@@ -84,6 +108,7 @@ export const useLoginStore = defineStore('login', () => {
   async function logout() {
     tokenManager.clear()
     walletStore.disconnect()
+    currentSession.value = null
   }
 
   function setUpToken(newToken: string) {
@@ -94,16 +119,14 @@ export const useLoginStore = defineStore('login', () => {
   const tokenManager = {
     get: () => localStorage.getItem(`${STORE_TOKEN_KEY}${account.value}`),
     set: (value: string) => {
-      token.value = value
       localStorage.setItem(`${STORE_TOKEN_KEY}${account.value}`, value)
       client.setToken(value)
     },
     clear: () => {
-      token.value = null
-      localStorage.removeItem(`${STORE_TOKEN_KEY}${account.value}`)
+      localStorage.removeItem(`${STORE_TOKEN_KEY}${currentSession.value?.user.address}`)
       client.clearToken()
     },
   }
 
-  return { isAuthenticated, login, logout }
+  return { isAuthenticated }
 })

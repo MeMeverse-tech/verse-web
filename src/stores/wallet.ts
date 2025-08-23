@@ -94,10 +94,6 @@ export const useWalletStore = defineStore('wallet', () => {
     isReadyConnect.value = isReady
   })
 
-  async function sign(message: string) {
-    return providerTypes[currentChainNamespace].signMessage(message)
-  }
-
   function connect(wallet: Wallet) {
     return connector.connect(wallet)
   }
@@ -116,7 +112,7 @@ export const useWalletStore = defineStore('wallet', () => {
     return providerTypes[currentChainNamespace]
   }
 
-  return { connect, sign, disconnect, account, switchNetwork, getProvider }
+  return { connect, disconnect, account, switchNetwork, getProvider }
 })
 
 export type { Wallet }
