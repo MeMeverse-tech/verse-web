@@ -14,6 +14,7 @@ import { createAppKitWalletButton } from '@reown/appkit-wallet-button'
 import { ref } from 'vue'
 import type { ProviderType } from './internal/providerType'
 import { Eip155Provider } from './internal/eip155Provider'
+import { SolanaProvider } from './internal/solanaProvider'
 
 const SUPPORTED_NETWORKS: Record<number, AppKitNetwork> = {
   [mainnet.id]: mainnet,
@@ -75,6 +76,9 @@ export const useWalletStore = defineStore('wallet', () => {
   appKit.subscribeProviders((providers) => {
     if (providers['eip155']) {
       providerTypes['eip155'] = new Eip155Provider(providers['eip155'])
+    }
+    if (providers['solana']) {
+      providerTypes['solana'] = new SolanaProvider(providers['solana'] as any)
     }
   })
 

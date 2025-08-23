@@ -1,3 +1,7 @@
+/**
+ * 结果
+ * @typeparam T 数据类型
+ */
 export class Result<T> {
   public readonly data: T | null
   public readonly error: string | null
@@ -23,9 +27,21 @@ export class Result<T> {
  * 合约参数
  */
 export interface ContractParams {
+  /**
+   * 合约地址
+   */
   readonly address: string
+  /**
+   * 方法名
+   */
   readonly methodName: string
+  /**
+   * 参数
+   */
   readonly args: any[]
+  /**
+   * abi
+   */
   readonly abi: any[]
 }
 /**

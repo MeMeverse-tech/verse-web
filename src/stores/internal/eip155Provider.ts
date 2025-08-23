@@ -13,30 +13,23 @@ export class Eip155Provider implements ProviderType {
     return await signer.signMessage(message)
   }
 
-  private isValidContract = async (address: string) => {
-    const code = await this.provider.getCode(address)
-    return code !== '0x' && code.length > 2
+  async getBalance(address: string): Promise<Result<bigint>> {
+    return new Result(await this.provider.getBalance(address), null)
   }
 
-  /**
-   * 调用合约方法
-   * @param address 合约地址
-   * @param methodName 方法名
-   * @param args 参数
-   * @param abi abi
-   * @returns 调用结果
-   */
   async callContract<T>(params: ContractParams): Promise<Result<T>> {
-    if (!(await this.isValidContract(params.address))) {
+    const code = await this.provider.getCode(params.address)
+    if (code !== '0x' && code.length > 2) {
+      const signer = await this.provider.getSigner()
+      const contract = new Contract(params.address, params.abi, signer)
+      // 动态调用方法
+      try {
+        return new Result<T>(await contract[params.methodName](...params.args), null)
+      } catch (error) {
+        return new Result<T>(null, error)
+      }
+    } else {
       return new Result<T>(null, '无效合约地址')
-    }
-    const signer = await this.provider.getSigner()
-    const contract = new Contract(params.address, params.abi, signer)
-    // 动态调用方法
-    try {
-      return new Result<T>(await contract[params.methodName](...params.args), null)
-    } catch (error) {
-      return new Result<T>(null, error)
     }
   }
 }
