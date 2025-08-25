@@ -1,15 +1,12 @@
 <script setup lang="ts">
 import BaseLayout from '@/components/Layout.vue'
+import Header from '@/components/Header.vue'
 </script>
 
 <template>
   <BaseLayout>
     <template #header>
-      <nav class="flex gap-4">
-        <router-link to="/">首页</router-link>
-        <router-link to="/products">产品</router-link>
-        <router-link to="/about">关于</router-link>
-      </nav>
+      <Header />
     </template>
 
     <router-view />

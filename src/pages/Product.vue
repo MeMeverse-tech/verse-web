@@ -13,12 +13,10 @@ import { onMounted, onUnmounted } from 'vue'
 const { unmount, request } = client.bindComponent('Product')
 
 onMounted(async () => {
-  console.log('Product mounted')
   const result = await request({
     url: '/meme/csky/hold',
     method: 'GET',
   })
-  console.log('Product', result)
 })
 
 onUnmounted(() => {

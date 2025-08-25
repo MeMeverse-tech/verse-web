@@ -38,7 +38,6 @@ class Client {
       timeout: 10000,
       baseURL: import.meta.env.VITE_API_BASE || '',
     })
-
     this.setupDefaultInterceptors()
   }
 

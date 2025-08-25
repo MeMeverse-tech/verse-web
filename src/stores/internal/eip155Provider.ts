@@ -10,7 +10,7 @@ export class Eip155Provider implements ProviderType {
 
   async signMessage(message: string): Promise<string> {
     const signer = await this.provider.getSigner()
-    return await signer.signMessage(message)
+    return signer.signMessage(message)
   }
 
   async getBalance(address: string): Promise<Result<bigint>> {

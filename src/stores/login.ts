@@ -5,6 +5,11 @@ import { useWalletStore, type Wallet } from '@/stores/wallet'
 
 const STORE_TOKEN_KEY = 'token'
 
+enum TOKEN_CODE {
+  EXPIRE = 35002,
+  INVALID = 35001,
+}
+
 export interface User {
   readonly id: number
   readonly address: string
@@ -19,18 +24,16 @@ export interface Session {
 export const useLoginStore = defineStore('login', () => {
   const walletStore = useWalletStore()
   const { account } = storeToRefs(walletStore)
-  // const token = ref<string | null>(null)
   const currentSession = ref<Session | null>(null)
 
   // 优化后的计算属性
   const isAuthenticated = computed(() => !!currentSession.value?.token)
 
-  client.addInterceptor('response', 'login', (response: any) => {
+  client.addInterceptor('response', 'login', async (response: any) => {
     const apiResponse = response.data as ApiResponse
-    if (apiResponse.code === 35002) {
-      console.log('登陆过期')
-      // 退出登陆
-      logout()
+    if ([TOKEN_CODE.EXPIRE, TOKEN_CODE.INVALID, 500, 401, 403].includes(apiResponse.code)) {
+      console.warn('认证异常:', apiResponse.message || 'Token无效或已过期')
+      await logout()
       return Promise.reject(response)
     } else {
       return response
@@ -49,14 +52,15 @@ export const useLoginStore = defineStore('login', () => {
       let token = tokenManager.get()
       if (token) {
         setUpToken(token)
-        await getUser(token)
+        currentSession.value = await getUser(token)
       } else {
-        token = token || (await retrieveAuth()).token
-        setUpToken(token)
+        const session = await retrieveAuth()
+        currentSession.value = session
+        setUpToken(session.token)
       }
     } catch (error) {
-      console.error('认证失败:', error)
       logout()
+      throw error
     }
   })
 
@@ -66,40 +70,28 @@ export const useLoginStore = defineStore('login', () => {
    * @returns {token:string}
    */
   // 移除冗余 try-catch
-  async function retrieveAuth(): Promise<{ token: string }> {
+  async function retrieveAuth(): Promise<Session> {
     const config = await client.get<{ loginMessage: string }>('/user/config', {
       requireToken: false,
     })
-
     const message = config.debug.loginMessage.replace('{{address}}', account.value ?? '')
-
     const signature = await walletStore.getProvider().signMessage(message)
     const result = await client.post<Session>('/user/login', {
       requireToken: false,
       address: account.value ?? '',
       signature,
     })
-    currentSession.value = result.debug
-
-    return { token: result.debug.token }
+    return result.debug
   }
 
   /**
    * 获取用户信息
+   * @param token 登陆token
    * @returns User
    */
-  async function getUser(token: string): Promise<User | null> {
-    if (currentSession.value) {
-      return currentSession.value.user
-    }
-    try {
-      const result = await client.post<User>('/user/token')
-      currentSession.value = { user: result.debug, token: token }
-      return result.debug
-    } catch (e) {
-      console.error('获取用户信息失败', e)
-      return null
-    }
+  async function getUser(token: string): Promise<Session> {
+    const result = await client.post<User>('/user/token')
+    return { user: result.debug, token }
   }
 
   /**
@@ -107,7 +99,7 @@ export const useLoginStore = defineStore('login', () => {
    */
   async function logout() {
     tokenManager.clear()
-    walletStore.disconnect()
+    await walletStore.disconnect()
     currentSession.value = null
   }
 
@@ -115,15 +107,25 @@ export const useLoginStore = defineStore('login', () => {
     tokenManager.set(newToken)
   }
 
-  // 新增 token 管理模块
+  // Token 管理模块
   const tokenManager = {
-    get: () => localStorage.getItem(`${STORE_TOKEN_KEY}${account.value}`),
-    set: (value: string) => {
-      localStorage.setItem(`${STORE_TOKEN_KEY}${account.value}`, value)
+    getKey: (address?: string) => `${STORE_TOKEN_KEY}${address || account.value}`,
+
+    get: (address?: string) => {
+      const key = tokenManager.getKey(address)
+      return localStorage.getItem(key)
+    },
+
+    set: (value: string, address?: string) => {
+      const key = tokenManager.getKey(address)
+      localStorage.setItem(key, value)
       client.setToken(value)
     },
     clear: () => {
-      localStorage.removeItem(`${STORE_TOKEN_KEY}${currentSession.value?.user.address}`)
+      localStorage.removeItem(`${STORE_TOKEN_KEY}${account.value}`)
+      if (currentSession.value?.user.address) {
+        localStorage.removeItem(`${STORE_TOKEN_KEY}${currentSession.value?.user.address}`)
+      }
       client.clearToken()
     },
   }

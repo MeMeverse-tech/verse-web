@@ -2,7 +2,8 @@
   <div class="page-container">这里面使用网络请求</div>
   <div class="flex gap-4">
     <button @click="callContract">调用合约</button>
-    <button @click="switchNetwork">切换网络</button>
+    <button @click="switchNetwork(97)">切换BSC</button>
+    <button @click="switchNetwork(1)">切换Main</button>
     <button @click="handleDisconnect">断开链接</button>
   </div>
 </template>
@@ -28,8 +29,8 @@ onUnmounted(() => {
   unmount()
 })
 
-const switchNetwork = async () => {
-  await walletStore.switchNetwork(97)
+const switchNetwork = async (chainId: number) => {
+  await walletStore.switchNetwork(chainId)
 }
 
 const callContract = async () => {

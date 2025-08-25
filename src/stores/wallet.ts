@@ -5,6 +5,7 @@ import {
   mainnet,
   bscTestnet,
   bsc,
+  solana,
   type AppKitNetwork,
   type ChainNamespace,
   defineChain,
@@ -21,11 +22,19 @@ const SUPPORTED_NETWORKS: Record<number, AppKitNetwork> = {
   [bscTestnet.id]: bscTestnet,
 }
 
+interface CurrentNetworkInfo {
+  readonly chainNamespace: ChainNamespace
+  readonly networkId: number
+  readonly symbol: string
+  readonly name: string
+}
+
 export const useWalletStore = defineStore('wallet', () => {
   const isReadyConnect = ref(false)
   const account = ref<string | null>(null)
   const providerTypes: Record<string, ProviderType> = {}
   let currentChainNamespace: ChainNamespace = 'eip155'
+  let currentNetwork: AppKitNetwork = mainnet
 
   const metadata = {
     name: import.meta.env.VITE_REOWN_NAME || 'Website',
@@ -70,6 +79,7 @@ export const useWalletStore = defineStore('wallet', () => {
   })
 
   appKit.subscribeAccount((newState) => {
+    console.log('account', newState.address?.toLowerCase())
     account.value = newState?.address?.toLowerCase() || null
   })
 
@@ -84,6 +94,7 @@ export const useWalletStore = defineStore('wallet', () => {
 
   appKit.subscribeEvents((events) => {})
   appKit.subscribeNetwork((network) => {
+    const chainId = network.chainId
     if (network.caipNetworkId?.includes('eip155')) {
       currentChainNamespace = 'eip155'
     }
@@ -97,6 +108,8 @@ export const useWalletStore = defineStore('wallet', () => {
   function connect(wallet: Wallet) {
     return connector.connect(wallet)
   }
+
+  function symbol() {}
 
   function switchNetwork(networkId: number) {
     const network = SUPPORTED_NETWORKS[networkId]
