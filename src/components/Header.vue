@@ -5,6 +5,7 @@
       <router-link to="/products">产品</router-link>
       <router-link to="/about">关于</router-link>
     </nav>
+    <appkit-button balance="hidden" label="Connect" />
   </div>
 </template>
 

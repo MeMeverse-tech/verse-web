@@ -1,1 +1,7 @@
 @import 'tailwindcss';
+
+:root {
+  --w3m-border-radius-master: '0px';
+  --w3m-accent: 'black';
+  --wui-color-accent-base-100: '0xFF0000';
+}

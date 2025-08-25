@@ -74,8 +74,17 @@ export const useWalletStore = defineStore('wallet', () => {
     enableWalletConnect: false,
     enableWalletGuide: false,
     themeVariables: {
-      '--w3m-border-radius-master': '2px',
+      '--w3m-border-radius-master': '4px',
+      '--w3m-accent': 'black',
     },
+  })
+
+  appKit.subscribeConnections((connections) => {
+    console.log('connections', connections)
+  })
+
+  appKit.subscribeEvents((events) => {
+    console.log('events', events.data.event)
   })
 
   appKit.subscribeAccount((newState) => {
@@ -93,6 +102,7 @@ export const useWalletStore = defineStore('wallet', () => {
   })
 
   appKit.subscribeEvents((events) => {})
+
   appKit.subscribeNetwork((network) => {
     const chainId = network.chainId
     if (network.caipNetworkId?.includes('eip155')) {
@@ -125,7 +135,10 @@ export const useWalletStore = defineStore('wallet', () => {
     return providerTypes[currentChainNamespace]
   }
 
-  return { connect, disconnect, account, switchNetwork, getProvider }
+  function open() {
+    appKit.open()
+  }
+  return { connect, disconnect, account, switchNetwork, getProvider, open }
 })
 
 export type { Wallet }
