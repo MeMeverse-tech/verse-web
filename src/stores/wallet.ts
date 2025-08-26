@@ -119,8 +119,6 @@ export const useWalletStore = defineStore('wallet', () => {
     return connector.connect(wallet)
   }
 
-  function symbol() {}
-
   function switchNetwork(networkId: number) {
     const network = SUPPORTED_NETWORKS[networkId]
     console.log(network.nativeCurrency.symbol)

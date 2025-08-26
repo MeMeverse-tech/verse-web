@@ -26,7 +26,7 @@ export const useLoginStore = defineStore('login', () => {
   const { account } = storeToRefs(walletStore)
   const currentSession = ref<Session | null>(null)
 
-  let loginSuccessCallback: () => void
+  const loginSuccessCallbacks: Array<() => void> = []
 
   // 优化后的计算属性
   const isAuthenticated = computed(() => !!currentSession.value?.token)
@@ -86,8 +86,15 @@ export const useLoginStore = defineStore('login', () => {
     return result.debug
   }
 
-  function setLoginSuccess(callback: () => void) {
-    loginSuccessCallback = callback
+  function onLoginSuccess(callback: () => void) {
+    loginSuccessCallbacks.push(callback)
+    // 返回一个取消订阅的函数
+    return () => {
+      const index = loginSuccessCallbacks.indexOf(callback)
+      if (index > -1) {
+        loginSuccessCallbacks.splice(index, 1)
+      }
+    }
   }
 
   /**
@@ -111,7 +118,7 @@ export const useLoginStore = defineStore('login', () => {
 
   function setUpToken(newToken: string) {
     tokenManager.set(newToken)
-    loginSuccessCallback?.()
+    loginSuccessCallbacks.forEach((callback) => callback())
   }
 
   // Token 管理模块
@@ -136,5 +143,5 @@ export const useLoginStore = defineStore('login', () => {
       client.clearToken()
     },
   }
-  return { isAuthenticated, setLoginSuccess }
+  return { isAuthenticated, onLoginSuccess }
 })
