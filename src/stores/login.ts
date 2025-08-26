@@ -26,6 +26,8 @@ export const useLoginStore = defineStore('login', () => {
   const { account } = storeToRefs(walletStore)
   const currentSession = ref<Session | null>(null)
 
+  let loginSuccessCallback: () => void
+
   // 优化后的计算属性
   const isAuthenticated = computed(() => !!currentSession.value?.token)
 
@@ -84,6 +86,10 @@ export const useLoginStore = defineStore('login', () => {
     return result.debug
   }
 
+  function setLoginSuccess(callback: () => void) {
+    loginSuccessCallback = callback
+  }
+
   /**
    * 获取用户信息
    * @param token 登陆token
@@ -105,6 +111,7 @@ export const useLoginStore = defineStore('login', () => {
 
   function setUpToken(newToken: string) {
     tokenManager.set(newToken)
+    loginSuccessCallback?.()
   }
 
   // Token 管理模块
@@ -129,6 +136,5 @@ export const useLoginStore = defineStore('login', () => {
       client.clearToken()
     },
   }
-
-  return { isAuthenticated }
+  return { isAuthenticated, setLoginSuccess }
 })
