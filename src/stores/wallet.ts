@@ -5,7 +5,6 @@ import {
   mainnet,
   bscTestnet,
   bsc,
-  solana,
   type AppKitNetwork,
   type ChainNamespace,
   defineChain,
@@ -62,7 +61,7 @@ export const useWalletStore = defineStore('wallet', () => {
 
   const appKit = createAppKit({
     adapters: [new EthersAdapter()],
-    networks: [mainnet, bsc, bscTestnet, local],
+    networks: [mainnet, bsc, bscTestnet],
     metadata,
     projectId: import.meta.env.VITE_REOWN_PROJECTID,
     features: {
@@ -71,11 +70,9 @@ export const useWalletStore = defineStore('wallet', () => {
       connectMethodsOrder: ['wallet'],
       allWallets: false,
     },
-    enableWalletConnect: false,
     enableWalletGuide: false,
     themeVariables: {
       '--w3m-border-radius-master': '4px',
-      '--w3m-accent': 'black',
     },
   })
 
@@ -88,8 +85,11 @@ export const useWalletStore = defineStore('wallet', () => {
   })
 
   appKit.subscribeAccount((newState) => {
-    console.log('account', newState.address?.toLowerCase())
     account.value = newState?.address?.toLowerCase() || null
+  })
+
+  appKit.subscribeCaipNetworkChange((network) => {
+    console.log('network', network)
   })
 
   appKit.subscribeProviders((providers) => {
