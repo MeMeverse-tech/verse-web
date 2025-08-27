@@ -1,9 +1,11 @@
 <template>
   <div>
     <nav class="flex gap-4">
-      <router-link to="/">首页</router-link>
-      <router-link to="/products">产品</router-link>
-      <router-link to="/about">关于</router-link>
+      <router-link to="/">Home</router-link>
+      <router-link to="/meme-create">Create</router-link>
+      <router-link to="/voting">Voting</router-link>
+      <router-link to="/launch">Launch</router-link>
+      <router-link to="/dashboard">Dashboard</router-link>
     </nav>
     <appkit-button label="Connect" />
   </div>
