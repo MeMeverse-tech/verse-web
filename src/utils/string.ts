@@ -89,24 +89,6 @@ export const web3StringUtils = {
   },
 
   /**
-   * 格式化代币金额显示
-   * @param amount 代币金额
-   * @param decimals 代币小数位数
-   * @param displayDecimals 显示的小数位数
-   * @returns 格式化后的金额
-   */
-  formatTokenAmount: (amount: string | bigint, decimals = 18, displayDecimals = 4): string => {
-    try {
-      const formatted = ethers.formatUnits(amount, decimals)
-      const parts = formatted.split('.')
-      if (parts.length === 1) return parts[0]
-      return `${parts[0]}.${parts[1].substring(0, displayDecimals)}`
-    } catch (error) {
-      return '0'
-    }
-  },
-
-  /**
    * 移除字符串中的0x前缀
    * @param hexString 十六进制字符串
    * @returns 移除0x前缀后的字符串

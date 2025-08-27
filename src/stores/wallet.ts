@@ -121,8 +121,10 @@ export const useWalletStore = defineStore('wallet', () => {
 
   function switchNetwork(networkId: number) {
     const network = SUPPORTED_NETWORKS[networkId]
-    console.log(network.nativeCurrency.symbol)
-    return appKit.switchNetwork(network)
+    if (network) {
+      console.log(network?.nativeCurrency.symbol)
+      return appKit.switchNetwork(network)
+    }
   }
 
   function disconnect(): Promise<void> {
@@ -130,7 +132,7 @@ export const useWalletStore = defineStore('wallet', () => {
   }
 
   function getProvider(): ProviderType {
-    return providerTypes[currentChainNamespace]
+    return providerTypes[currentChainNamespace]!
   }
 
   function open() {

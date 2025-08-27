@@ -24,7 +24,7 @@ export class Eip155Provider implements ProviderType {
       const contract = new Contract(params.address, params.abi, signer)
       // 动态调用方法
       try {
-        return new Result<T>(await contract[params.methodName](...params.args), null)
+        return new Result<T>(await contract[params.methodName]?.(...params.args), null)
       } catch (error) {
         return new Result<T>(null, error)
       }

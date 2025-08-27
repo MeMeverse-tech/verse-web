@@ -30,32 +30,32 @@ async function onVote() {
     return
   }
   console.log('aa')
-  return
+  // return
 
-  // 如果已认证，则执行合约调用
-  isVoting.value = true
-  try {
-    const provider = await walletStore.getProvider()
-    if (!provider) {
-      throw new Error('获取 Provider 失败，请确保钱包已连接')
-    }
+  // // 如果已认证，则执行合约调用
+  // isVoting.value = true
+  // try {
+  //   const provider = await walletStore.getProvider()
+  //   if (!provider) {
+  //     throw new Error('获取 Provider 失败，请确保钱包已连接')
+  //   }
 
-    // 从 provider 获取签名者
-    const result = await provider.callContract({
-      address: '',
-      methodName: 'vote',
-      args: [props.memeId],
-      abi: MEME_VOTE_CONTRACT_ABI,
-    })
+  //   // 从 provider 获取签名者
+  //   const result = await provider.callContract({
+  //     address: '',
+  //     methodName: 'vote',
+  //     args: [props.memeId],
+  //     abi: MEME_VOTE_CONTRACT_ABI,
+  //   })
 
-    if (result.hasError) {
-    } else {
-    }
-  } catch (error) {
-    console.error('投票失败:', error)
-    alert('投票失败，请查看控制台获取更多信息。')
-  } finally {
-    isVoting.value = false
-  }
+  //   if (result.hasError) {
+  //   } else {
+  //   }
+  // } catch (error) {
+  //   console.error('投票失败:', error)
+  //   alert('投票失败，请查看控制台获取更多信息。')
+  // } finally {
+  //   isVoting.value = false
+  // }
 }
 </script>
