@@ -7,6 +7,8 @@
         自定义连接按钮
       </button>
     </Connect>
+
+    <RouterLink to="/about">关于我们</RouterLink>
   </div>
 </template>
 

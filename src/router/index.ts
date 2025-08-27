@@ -1,6 +1,4 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { useLoginStore } from '@/stores/login'
-import { useWalletStore } from '@/stores/wallet'
 
 const router = createRouter({
   history: createWebHistory(),

@@ -8,7 +8,9 @@ export const autoSwitch = {
     const loginStore = useLoginStore(pinia)
     const walletStore = useWalletStore(pinia)
     loginStore.onLoginSuccess(() => {
-      walletStore.switchNetwork(97)
+      const chainId = import.meta.env.VITE_DEFAULT_WALLET_CHAIN
+      console.log('chainId', chainId)
+      walletStore.switchNetwork(chainId)
     })
   },
 }

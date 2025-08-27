@@ -9,18 +9,13 @@ export const auth = {
     const loginStore = useLoginStore(pinia)
     const walletStore = useWalletStore(pinia)
 
-    router.beforeEach((to, from, next) => {
+    router.beforeEach((to) => {
       const isAuthenticated = loginStore.isAuthenticated
-
       // 检查路由是否需要认证
       if (to.meta.requiresAuth && !isAuthenticated) {
         // 如果未认证，打开钱包连接模态框
         walletStore.open()
-        // 阻止导航
         return false
-      } else {
-        // 如果已认证或路由不需要认证，则继续
-        next()
       }
     })
   },
