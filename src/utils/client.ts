@@ -36,7 +36,7 @@ class Client {
   constructor() {
     this.axios = axios.create({
       timeout: 10000,
-      baseURL: import.meta.env.VITE_API_BASE || '',
+      baseURL: (import.meta.env.VITE_API_BASE || '') + '/api',
     })
     this.setupDefaultInterceptors()
   }
