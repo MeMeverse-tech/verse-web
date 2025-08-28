@@ -8,6 +8,7 @@ const router = createRouter({
       name: 'home',
       component: () => import('@/pages/Index.vue'),
     },
+    // Meme 相关路由
     {
       path: '/meme',
       name: 'Meme',

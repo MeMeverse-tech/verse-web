@@ -2,7 +2,7 @@
   <div>
     <nav class="flex gap-4">
       <router-link to="/">Home</router-link>
-      <router-link to="/meme-create">Create</router-link>
+      <router-link :to="{ name: 'MemeCreate' }">Create</router-link>
       <router-link to="/voting">Voting</router-link>
       <router-link to="/launch">Launch</router-link>
       <router-link to="/dashboard">Dashboard</router-link>
