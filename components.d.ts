@@ -21,5 +21,6 @@ declare module 'vue' {
     MemeVoteButton: typeof import('./src/components/MemeVoteButton.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    WalletAddress: typeof import('./src/components/WalletAddress.vue')['default']
   }
 }

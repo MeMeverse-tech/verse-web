@@ -5,13 +5,26 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      name: 'Home',
+      name: 'home',
       component: () => import('@/pages/Index.vue'),
     },
     {
-      path: '/meme-create',
-      name: 'MemeCreate',
-      component: () => import('@/pages/meme-create/Index.vue'),
+      path: '/meme',
+      name: 'Meme',
+      component: () => import('@/pages/meme/Index.vue'),
+      children: [
+        {
+          path: 'create',
+          name: 'MemeCreate',
+          component: () => import('@/pages/meme/Create.vue'),
+        },
+        {
+          path: 'detail/:id',
+          name: 'MemeDetail',
+          component: () => import('@/pages/meme/Detail.vue'),
+          props: (route) => ({ id: Number(route.params.id) }),
+        },
+      ],
     },
     {
       path: '/voting',

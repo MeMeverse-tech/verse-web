@@ -7,12 +7,18 @@
       <router-link to="/launch">Launch</router-link>
       <router-link to="/dashboard">Dashboard</router-link>
     </nav>
-    <appkit-button label="Connect" />
+    <appkit-button v-if="!isAuthenticated" label="Connect" />
+    <wallet-address v-else />
   </div>
 </template>
 
 <script setup lang="ts">
-// 目前不需要脚本逻辑，但保留 setup 以备将来扩展
+import { storeToRefs } from 'pinia'
+import { useLoginStore } from '@/stores/login'
+import WalletAddress from './WalletAddress.vue'
+
+const loginStore = useLoginStore()
+const { isAuthenticated } = storeToRefs(loginStore)
 </script>
 
 <style scoped>

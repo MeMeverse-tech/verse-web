@@ -30,6 +30,7 @@ export const useLoginStore = defineStore('login', () => {
 
   // 优化后的计算属性
   const isAuthenticated = computed(() => !!currentSession.value?.token)
+  const user = computed(() => currentSession.value?.user)
 
   client.addInterceptor('response', 'login', async (response: any) => {
     const apiResponse = response.data as ApiResponse
@@ -143,5 +144,5 @@ export const useLoginStore = defineStore('login', () => {
       client.clearToken()
     },
   }
-  return { isAuthenticated, onLoginSuccess }
+  return { isAuthenticated, onLoginSuccess, user }
 })
