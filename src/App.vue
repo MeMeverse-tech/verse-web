@@ -1,19 +1,5 @@
 <script setup lang="ts">
 import { client } from './utils/client'
-import { onMounted, onUnmounted } from 'vue'
-
-const { request, unmount } = client.bindComponent('')
-
-onMounted(() => {
-  request({
-    url: '/api/meme',
-    method: 'GET',
-  })
-})
-
-onUnmounted(() => {
-  unmount()
-})
 </script>
 
 <template>
