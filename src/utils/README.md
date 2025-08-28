@@ -5,8 +5,15 @@
 ##### 支持功能
 
 - 支持请求拦截器
+  ```typescript
+  client.addInterceptor('request', 'login', async (request: any) => {})
+  ```
 - 支持响应拦截器
-- 支持全局配置
+
+  ```typescript
+  client.addInterceptor('response', 'login', async (response: any) => {})
+  ```
+
 - 组件绑定功能（在组件当中绑定请求，请求完成后自动解绑）
 
   ```typescript

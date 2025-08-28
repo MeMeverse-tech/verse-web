@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import BaseLayout from '@/components/Layout.vue'
-import Header from '@/components/Header.vue'
 import { client } from './utils/client'
 import { onMounted, onUnmounted } from 'vue'
 
@@ -19,7 +17,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <BaseLayout>
+  <Layout>
     <template #header>
       <Header />
     </template>
@@ -29,5 +27,5 @@ onUnmounted(() => {
     <template #footer>
       <div class="copyright">© 2024 My App</div>
     </template>
-  </BaseLayout>
+  </Layout>
 </template>
