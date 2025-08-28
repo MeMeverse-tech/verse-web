@@ -1,7 +1,6 @@
 <template>
   <div>
     <el-form :model="form" :rules="rules" ref="projectFormRef" label-position="top">
-      <!-- 必填字段 -->
       <el-form-item label="Project Icon" prop="projectIcon">
         <el-input v-model="form.projectIcon" placeholder="Enter Project Icon URL" />
       </el-form-item>
@@ -10,7 +9,6 @@
         <el-input v-model="form.projectName" placeholder="Enter Project Name" />
       </el-form-item>
 
-      <!-- 可选项字段 -->
       <el-form-item label="Chains">
         <el-select v-model="form.chains" multiple placeholder="Select Chains (Optional)">
           <el-option label="Ethereum" value="ethereum"></el-option>
@@ -67,7 +65,6 @@ const rules = reactive<FormRules>({
   projectName: [{ required: true, message: 'Please input project name', trigger: 'blur' }],
   symbol: [{ required: true, message: 'Please input symbol', trigger: 'blur' }],
   description: [{ required: true, message: 'Please input description', trigger: 'blur' }],
-  // 其他字段不需要验证规则
 })
 
 const submitForm = async () => {
@@ -76,7 +73,6 @@ const submitForm = async () => {
     await projectFormRef.value.validate()
     console.log('Form submitted:', form)
     ElMessage.success('Form validation passed!')
-    // 在这里执行表单提交后的逻辑，例如调用 API
   } catch (error) {
     console.log('Form validation failed:', error)
     ElMessage.error('Form validation failed, please check the fields.')
