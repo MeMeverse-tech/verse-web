@@ -1,14 +1,14 @@
 <template>
-  <div v-if="isAuthenticated && user">
-    {{ truncateInMiddle(user.address, 4) }}
+  <div v-if="current?.user">
+    {{ truncateInMiddle(current?.user?.address, 4) }}
   </div>
 </template>
 
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
-import { useLoginStore } from '@/stores/login'
+import { useLoginStore } from '@/stores/session'
 import { truncateInMiddle } from '@/utils/string'
 
 const loginStore = useLoginStore()
-const { isAuthenticated, user } = storeToRefs(loginStore)
+const { current } = storeToRefs(loginStore)
 </script>

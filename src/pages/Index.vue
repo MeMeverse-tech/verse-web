@@ -1,6 +1,6 @@
 <template>
   <div class="page-container">
-    <NotLogin v-if="!isAuthenticated" />
+    <NotLogin v-if="!current?.user" />
     <WithRequest v-else />
 
     <MemeVoteButton :memeId="1">
@@ -15,11 +15,11 @@
 import { storeToRefs } from 'pinia'
 import NotLogin from '@/pages/home/NotLogin.vue'
 import WithRequest from '@/pages/home/WithRequest.vue'
-import { useLoginStore } from '@/stores/login'
+import { useLoginStore } from '@/stores/session'
 import MemeVoteButton from '@/components/MemeVoteButton.vue'
 
 const loginStore = useLoginStore()
-const { isAuthenticated } = storeToRefs(loginStore)
+const { current } = storeToRefs(loginStore)
 
 // 首页逻辑
 </script>

@@ -7,17 +7,17 @@
       <router-link to="/launch">Launch</router-link>
       <router-link to="/dashboard">Dashboard</router-link>
     </nav>
-    <wallet-address v-if="isAuthenticated" />
+    <wallet-address v-if="current?.user" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
-import { useLoginStore } from '@/stores/login'
+import { useLoginStore } from '@/stores/session'
 import WalletAddress from './WalletAddress.vue'
 
 const loginStore = useLoginStore()
-const { isAuthenticated } = storeToRefs(loginStore)
+const { current } = storeToRefs(loginStore)
 </script>
 
 <style scoped>

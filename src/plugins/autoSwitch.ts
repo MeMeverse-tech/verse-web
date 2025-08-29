@@ -1,6 +1,6 @@
 import type { App } from 'vue'
 import type { Pinia } from 'pinia'
-import { useLoginStore } from '@/stores/login'
+import { useLoginStore } from '@/stores/session'
 import { useWalletStore } from '@/stores/wallet'
 
 export const autoSwitch = {

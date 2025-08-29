@@ -34,13 +34,12 @@ export interface ChainInfo {
 export const useLoginStore = defineStore('login', () => {
   const walletStore = useWalletStore()
   const { account } = storeToRefs(walletStore)
-  const currentSession = ref<Session | null>(null)
+  const current = ref<Session | null>(null)
 
   const loginSuccessCallbacks: Array<() => void> = []
 
   // 优化后的计算属性
-  const isAuthenticated = computed(() => !!currentSession.value?.token)
-  const user = computed(() => currentSession.value?.user)
+  const isAuthenticated = computed(() => !!current.value?.token)
 
   client.addInterceptor('response', 'login', async (response: any) => {
     const apiResponse = response.data as ApiResponse
@@ -65,10 +64,10 @@ export const useLoginStore = defineStore('login', () => {
       let token = tokenManager.get(newAccount)
       if (token) {
         setUpToken(token)
-        currentSession.value = await getUser(token)
+        current.value = await getUser(token)
       } else {
         const session = await retrieveAuth()
-        currentSession.value = session
+        current.value = session
         setUpToken(session.token)
       }
     } catch (error) {
@@ -125,7 +124,7 @@ export const useLoginStore = defineStore('login', () => {
   async function logout() {
     tokenManager.clear()
     await walletStore.disconnect()
-    currentSession.value = null
+    current.value = null
   }
 
   function setUpToken(newToken: string) {
@@ -149,11 +148,11 @@ export const useLoginStore = defineStore('login', () => {
     },
     clear: () => {
       localStorage.removeItem(`${STORE_TOKEN_KEY}${account.value}`)
-      if (currentSession.value?.user.address) {
-        localStorage.removeItem(`${STORE_TOKEN_KEY}${currentSession.value?.user.address}`)
+      if (current.value?.user.address) {
+        localStorage.removeItem(`${STORE_TOKEN_KEY}${current.value?.user.address}`)
       }
       client.clearToken()
     },
   }
-  return { isAuthenticated, onLoginSuccess, session: currentSession }
+  return { isAuthenticated, onLoginSuccess, current }
 })

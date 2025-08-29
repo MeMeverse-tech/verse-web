@@ -27,7 +27,7 @@
 import { ref, computed } from 'vue'
 import { ElMessage, ElNotification } from 'element-plus'
 import type { UploadInstance, UploadProps, UploadRawFile, UploadUserFile } from 'element-plus'
-import { useLoginStore } from '@/stores/login'
+import { useLoginStore } from '@/stores/session'
 
 const action = computed(() => {
   return '/file/upload?type=' + props.type
@@ -44,7 +44,7 @@ interface FileUploadProps {
 
 const login = useLoginStore()
 const header = computed(() => {
-  token: login.session?.token
+  token: login.current?.token
 })
 
 const props = withDefaults(defineProps<FileUploadProps>(), {
