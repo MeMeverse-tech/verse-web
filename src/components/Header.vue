@@ -7,8 +7,7 @@
       <router-link to="/launch">Launch</router-link>
       <router-link to="/dashboard">Dashboard</router-link>
     </nav>
-    <appkit-button v-if="!isAuthenticated" label="Connect" />
-    <wallet-address v-else />
+    <wallet-address v-if="isAuthenticated" />
   </div>
 </template>
 
