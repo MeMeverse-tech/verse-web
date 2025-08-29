@@ -74,17 +74,18 @@ export const useLoginStore = defineStore('login', () => {
    */
   // 移除冗余 try-catch
   async function retrieveAuth(): Promise<Session> {
-    const config = await client.get<{ loginMessage: string }>('/user/config', {
+    const config = await client.get<{ signMessage: string }>('/config/sys', {
       requireToken: false,
     })
-    const message = config.debug.loginMessage.replace('{{address}}', account.value ?? '')
+    const message = config.data.signMessage.replace('{{address}}', account.value ?? '')
     const signature = await walletStore.getProvider().signMessage(message)
     const result = await client.post<Session>('/user/login', {
       requireToken: false,
       address: account.value ?? '',
       signature,
+      inviteCode: '7z9mhhtu',
     })
-    return result.debug
+    return result.data
   }
 
   function onLoginSuccess(callback: () => void) {
@@ -105,7 +106,7 @@ export const useLoginStore = defineStore('login', () => {
    */
   async function getUser(token: string): Promise<Session> {
     const result = await client.post<User>('/user/token')
-    return { user: result.debug, token }
+    return { user: result.data, token }
   }
 
   /**

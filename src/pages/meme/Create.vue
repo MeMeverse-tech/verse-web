@@ -1,8 +1,11 @@
 <template>
+  <h1>Create Your Meme <span>0 Gas</span></h1>
   <div>
     <el-form :model="form" :rules="rules" ref="projectFormRef" label-position="top">
       <el-form-item label="Project Icon" prop="projectIcon">
         <el-input v-model="form.projectIcon" placeholder="Enter Project Icon URL" />
+
+        <project-image-gen></project-image-gen>
       </el-form-item>
 
       <el-form-item label="Project Name" prop="projectName">
@@ -46,6 +49,8 @@
 
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
+import ProjectImageGen from './views/ProjectImageGen.vue'
+
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 
 const projectFormRef = ref<FormInstance>()
