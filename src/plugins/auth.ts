@@ -1,12 +1,12 @@
 import type { App } from 'vue'
 import type { Router } from 'vue-router'
 import type { Pinia } from 'pinia'
-import { useLoginStore } from '@/stores/session'
+import { useSessionStore } from '@/stores/session'
 import { useWalletStore } from '@/stores/wallet'
 
 export const auth = {
   install: (app: App, { router, pinia }: { router: Router; pinia: Pinia }) => {
-    const loginStore = useLoginStore(pinia)
+    const loginStore = useSessionStore(pinia)
     const walletStore = useWalletStore(pinia)
 
     router.beforeEach((to) => {

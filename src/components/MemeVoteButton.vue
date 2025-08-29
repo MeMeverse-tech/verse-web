@@ -3,7 +3,7 @@
 </template>
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useLoginStore } from '@/stores/session'
+import { useSessionStore } from '@/stores/session'
 import { useWalletStore } from '@/stores/wallet'
 import { storeToRefs } from 'pinia'
 
@@ -18,7 +18,7 @@ const props = defineProps<{
   memeId: number
 }>()
 
-const loginStore = useLoginStore()
+const loginStore = useSessionStore()
 const walletStore = useWalletStore()
 
 const { current } = storeToRefs(loginStore)

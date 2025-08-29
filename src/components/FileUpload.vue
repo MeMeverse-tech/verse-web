@@ -3,7 +3,7 @@
     ref="uploadRef"
     v-model:file-list="fileList"
     :action="action"
-    :headers="header"
+    :headers="headers"
     :multiple="multiple"
     :limit="limit"
     :accept="accept"
@@ -27,7 +27,7 @@
 import { ref, computed } from 'vue'
 import { ElMessage, ElNotification } from 'element-plus'
 import type { UploadInstance, UploadProps, UploadRawFile, UploadUserFile } from 'element-plus'
-import { useLoginStore } from '@/stores/session'
+import { useSessionStore } from '@/stores/session'
 
 const action = computed(() => {
   return '/api/file/upload?type=' + props.type
@@ -42,13 +42,16 @@ interface FileUploadProps {
   showFileList?: boolean
 }
 
-const login = useLoginStore()
-const header = computed(() => {
-  token: login.current?.token
+const session = useSessionStore()
+console.log('++', session.current)
+const headers = computed(() => {
+  return {
+    token: session.current?.token,
+  }
 })
+console.log('token', session.current?.token)
 
 const props = withDefaults(defineProps<FileUploadProps>(), {
-  headers: () => ({}),
   multiple: false,
   type: 1,
   limit: 1,

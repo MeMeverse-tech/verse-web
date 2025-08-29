@@ -31,15 +31,12 @@ export interface ChainInfo {
   readonly rpcUrl: string
 }
 
-export const useLoginStore = defineStore('login', () => {
+export const useSessionStore = defineStore('login', () => {
   const walletStore = useWalletStore()
   const { account } = storeToRefs(walletStore)
   const current = ref<Session | null>(null)
 
   const loginSuccessCallbacks: Array<() => void> = []
-
-  // 优化后的计算属性
-  const isAuthenticated = computed(() => !!current.value?.token)
 
   client.addInterceptor('response', 'login', async (response: any) => {
     const apiResponse = response.data as ApiResponse
@@ -154,5 +151,5 @@ export const useLoginStore = defineStore('login', () => {
       client.clearToken()
     },
   }
-  return { isAuthenticated, onLoginSuccess, current }
+  return { onLoginSuccess, current }
 })

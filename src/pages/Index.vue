@@ -15,10 +15,10 @@
 import { storeToRefs } from 'pinia'
 import NotLogin from '@/pages/home/NotLogin.vue'
 import WithRequest from '@/pages/home/WithRequest.vue'
-import { useLoginStore } from '@/stores/session'
+import { useSessionStore } from '@/stores/session'
 import MemeVoteButton from '@/components/MemeVoteButton.vue'
 
-const loginStore = useLoginStore()
+const loginStore = useSessionStore()
 const { current } = storeToRefs(loginStore)
 
 // 首页逻辑

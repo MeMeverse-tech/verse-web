@@ -6,9 +6,9 @@
 
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
-import { useLoginStore } from '@/stores/session'
+import { useSessionStore } from '@/stores/session'
 import { truncateInMiddle } from '@/utils/string'
 
-const loginStore = useLoginStore()
+const loginStore = useSessionStore()
 const { current } = storeToRefs(loginStore)
 </script>
