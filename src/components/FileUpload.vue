@@ -30,7 +30,7 @@ import type { UploadInstance, UploadProps, UploadRawFile, UploadUserFile } from 
 import { useLoginStore } from '@/stores/session'
 
 const action = computed(() => {
-  return '/file/upload?type=' + props.type
+  return '/api/file/upload?type=' + props.type
 })
 
 interface FileUploadProps {
