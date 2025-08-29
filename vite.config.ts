@@ -26,4 +26,12 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  dev: {},
+  server: {
+    proxy: {
+      '/api': {
+        target: process.env.VUE_APP_API_URL,
+      },
+    },
+  },
 })

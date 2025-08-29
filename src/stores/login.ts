@@ -155,5 +155,5 @@ export const useLoginStore = defineStore('login', () => {
       client.clearToken()
     },
   }
-  return { isAuthenticated, onLoginSuccess, user }
+  return { isAuthenticated, onLoginSuccess, session: currentSession }
 })

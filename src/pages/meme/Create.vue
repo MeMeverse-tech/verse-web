@@ -3,6 +3,9 @@
   <div>
     <el-form :model="form" :rules="rules" ref="projectFormRef" label-position="top">
       <el-form-item label="Project Icon" prop="projectIcon">
+        <file-upload>
+          <el-button type="primary">Select File</el-button>
+        </file-upload>
         <el-input v-model="form.projectIcon" placeholder="Enter Project Icon URL" />
 
         <project-image-gen></project-image-gen>
