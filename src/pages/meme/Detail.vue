@@ -6,19 +6,7 @@
 </template>
 
 <script setup lang="ts">
-import { useHead } from '@unhead/vue'
-
 defineProps<{
   id: number
 }>()
-
-useHead({
-  title: 'Meme 详情',
-  meta: [
-    {
-      name: 'description',
-      content: 'Meme 详情',
-    },
-  ],
-})
 </script>
