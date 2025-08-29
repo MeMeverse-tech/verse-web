@@ -20,6 +20,16 @@ export interface Session {
   readonly user: User
   readonly token: string
 }
+export interface ChainInfo {
+  readonly tokenAddress: string
+  readonly chainName: string
+  readonly chainIcon: string
+  readonly tokenSymbol: string
+  readonly chainId: number
+  readonly explorerUrl: string
+  readonly tokenName: string
+  readonly rpcUrl: string
+}
 
 export const useLoginStore = defineStore('login', () => {
   const walletStore = useWalletStore()
@@ -52,7 +62,7 @@ export const useLoginStore = defineStore('login', () => {
       return
     }
     try {
-      let token = tokenManager.get()
+      let token = tokenManager.get(newAccount)
       if (token) {
         setUpToken(token)
         currentSession.value = await getUser(token)
@@ -74,7 +84,7 @@ export const useLoginStore = defineStore('login', () => {
    */
   // 移除冗余 try-catch
   async function retrieveAuth(): Promise<Session> {
-    const config = await client.get<{ signMessage: string }>('/config/sys', {
+    const config = await client.get<{ signMessage: string; chains: ChainInfo[] }>('/config/sys', {
       requireToken: false,
     })
     const message = config.data.signMessage.replace('{{address}}', account.value ?? '')
@@ -105,7 +115,7 @@ export const useLoginStore = defineStore('login', () => {
    * @returns User
    */
   async function getUser(token: string): Promise<Session> {
-    const result = await client.post<User>('/user/token')
+    const result = await client.post<User>('/user/info')
     return { user: result.data, token }
   }
 
