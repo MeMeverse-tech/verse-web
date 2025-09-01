@@ -72,8 +72,6 @@ const emit = defineEmits<{
   (e: 'on-progress', evt: any, file: UploadUserFile): void
 }>()
 
-const uploadRef = ref<UploadInstance>()
-
 const handleBeforeUpload: UploadProps['beforeUpload'] = (rawFile: UploadRawFile) => {
   const isTypeValid =
     props.accept === '*' ||
@@ -99,11 +97,7 @@ const handleExceed: UploadProps['onExceed'] = (files, uploadFiles) => {
   )
 }
 
-const onSuccess: UploadProps['onSuccess'] = (
-  response: UploadResponse,
-  uploadFile: UploadFile,
-  uploadFiles: UploadFiles,
-) => {
+const onSuccess: UploadProps['onSuccess'] = (response: UploadResponse) => {
   ElMessage.success('Upload success')
   console.log('handleSuccess', response)
   emit('on-success', response.data.file)

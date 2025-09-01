@@ -62,7 +62,8 @@ import { reactive, ref, shallowReactive } from 'vue'
 import ProjectImageGen from './views/ProjectImageGen.vue'
 
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
-import { client } from '@/utils/client'
+import { checkResult, client } from '@/utils/client'
+import { showLoginIfNeed } from '@/utils/common'
 
 const projectFormRef = ref<FormInstance>()
 const form = shallowReactive({
@@ -84,20 +85,20 @@ const rules = reactive<FormRules>({
 })
 
 const submitForm = async () => {
-  if (!projectFormRef.value) return
-  try {
-    await projectFormRef.value.validate()
-    console.log('Form submitted:', form)
-    ElMessage.success('Form validation passed!')
-    const res = await client.post<number>('/meme/create', form)
-    if (res.code) {
-      ElMessage.success('Create success!')
+  if (!showLoginIfNeed()) {
+    if (!projectFormRef.value) return
+    try {
+      await projectFormRef.value.validate()
+      const res = await client.post<number>('/meme/create', form)
+      if (checkResult(res)) {
+        ElMessage.success('Create success!')
+      } else {
+        ElMessage.error(`Create failed! reason:${res.message}`)
+      }
+    } catch (error) {
+      console.log('Form validation failed:', error)
+      ElMessage.error('Form validation failed, please check the fields.')
     }
-    console.log(res)
-    ElMessage.success('Create success!')
-  } catch (error) {
-    console.log('Form validation failed:', error)
-    ElMessage.error('Form validation failed, please check the fields.')
   }
 }
 </script>
