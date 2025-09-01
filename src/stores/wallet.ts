@@ -69,6 +69,8 @@ export const useWalletStore = defineStore('wallet', () => {
       legalCheckbox: false,
       connectMethodsOrder: ['wallet'],
       allWallets: false,
+      swaps: false,
+      onramp: false,
     },
     enableWalletGuide: false,
     themeVariables: {

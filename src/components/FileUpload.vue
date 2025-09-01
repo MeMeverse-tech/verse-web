@@ -1,19 +1,13 @@
 <template>
   <el-upload
-    ref="uploadRef"
-    v-model:file-list="fileList"
     :action="action"
     :headers="headers"
     :multiple="multiple"
     :limit="limit"
     :accept="accept"
-    :show-file-list="showFileList"
     :before-upload="handleBeforeUpload"
     :on-exceed="handleExceed"
-    :on-success="handleSuccess"
-    :on-error="handleError"
-    :on-progress="handleProgress"
-    class="upload-component"
+    :on-success="onSuccess"
   >
     <template #trigger>
       <slot name="trigger">
@@ -25,13 +19,26 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { ElMessage, ElNotification } from 'element-plus'
-import type { UploadInstance, UploadProps, UploadRawFile, UploadUserFile } from 'element-plus'
+import { ElMessage } from 'element-plus'
+import type {
+  UploadFile,
+  UploadFiles,
+  UploadInstance,
+  UploadProps,
+  UploadRawFile,
+  UploadUserFile,
+} from 'element-plus'
 import { useSessionStore } from '@/stores/session'
 
 const action = computed(() => {
   return '/api/file/upload?type=' + props.type
 })
+
+interface UploadResponse {
+  readonly code: number
+  readonly data: { readonly file: string }
+  readonly message: string
+}
 
 interface FileUploadProps {
   multiple?: boolean
@@ -43,13 +50,11 @@ interface FileUploadProps {
 }
 
 const session = useSessionStore()
-console.log('++', session.current)
 const headers = computed(() => {
   return {
     token: session.current?.token,
   }
 })
-console.log('token', session.current?.token)
 
 const props = withDefaults(defineProps<FileUploadProps>(), {
   multiple: false,
@@ -62,13 +67,12 @@ const props = withDefaults(defineProps<FileUploadProps>(), {
 })
 
 const emit = defineEmits<{
-  (e: 'on-success', response: any, file: UploadUserFile, fileList: UploadUserFile[]): void
-  (e: 'on-error', error: Error, file: UploadUserFile, fileList: UploadUserFile[]): void
-  (e: 'on-progress', evt: any, file: UploadUserFile, fileList: UploadUserFile[]): void
+  (e: 'on-success', file: string): void
+  (e: 'on-error', error: Error, file: UploadUserFile): void
+  (e: 'on-progress', evt: any, file: UploadUserFile): void
 }>()
 
 const uploadRef = ref<UploadInstance>()
-const fileList = ref<UploadUserFile[]>([])
 
 const handleBeforeUpload: UploadProps['beforeUpload'] = (rawFile: UploadRawFile) => {
   const isTypeValid =
@@ -95,35 +99,13 @@ const handleExceed: UploadProps['onExceed'] = (files, uploadFiles) => {
   )
 }
 
-const handleSuccess: UploadProps['onSuccess'] = (response, file, fileList) => {
-  ElNotification({
-    title: 'Success',
-    message: `${file.name} uploaded successfully.`,
-    type: 'success',
-  })
-  emit('on-success', response, file, fileList)
+const onSuccess: UploadProps['onSuccess'] = (
+  response: UploadResponse,
+  uploadFile: UploadFile,
+  uploadFiles: UploadFiles,
+) => {
+  ElMessage.success('Upload success')
+  console.log('handleSuccess', response)
+  emit('on-success', response.data.file)
 }
-
-const handleError: UploadProps['onError'] = (error, file, fileList) => {
-  ElNotification({
-    title: 'Error',
-    message: `${file.name} upload failed. ${error.message}`,
-    type: 'error',
-  })
-  emit('on-error', error, file, fileList)
-}
-
-const handleProgress: UploadProps['onProgress'] = (evt, file, fileList) => {
-  emit('on-progress', evt, file, fileList)
-}
-
-const submit = () => {
-  uploadRef.value?.submit()
-}
-
-defineExpose({
-  submit,
-  clearFiles: uploadRef.value?.clearFiles,
-  abort: uploadRef.value?.abort,
-})
 </script>

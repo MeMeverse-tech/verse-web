@@ -1,17 +1,24 @@
 <script setup lang="ts">
+import { client } from '@/utils/client'
 import { shallowReactive } from 'vue'
 
 const emit = defineEmits(['confirm'])
 
 const state = shallowReactive({
   dialogVisible: false,
-  desc: '',
+  userInput: '',
   imageUrl: '',
 })
 
 const openDialog = () => {
-  state.desc = ''
+  state.userInput = ''
   state.dialogVisible = true
+}
+
+const getImageUrl = async () => {
+  const res = await client.get('/meme/ai?userInput=' + state.userInput)
+  console.log(res)
+  // state.imageUrl = data.url
 }
 </script>
 <template>
@@ -24,8 +31,8 @@ const openDialog = () => {
   >
     <div>
       <h4>Please enter a description</h4>
-      <el-input v-model="state.desc" placeholder="Enter a description" type="textarea" />
-      <el-button type="primary" @click="() => {}">Generate</el-button>
+      <el-input v-model="state.userInput" placeholder="Enter a description" type="textarea" />
+      <el-button type="primary" @click="getImageUrl">Generate</el-button>
       <div>
         <el-button @click="() => (state.dialogVisible = false)">Close</el-button>
         <el-button type="primary" @click="() => emit('confirm', state.imageUrl)">Confirm</el-button>
