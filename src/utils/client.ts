@@ -268,7 +268,9 @@ class Client {
     return this.request<T>({ ...config, method: 'DELETE', url })
   }
 }
-
+export function checkResult(response: ApiResponse): boolean {
+  return response.code === 200
+}
 // 创建单例实例
 export const client = new Client()
 export type { AxiosRequestConfig } from 'axios'
