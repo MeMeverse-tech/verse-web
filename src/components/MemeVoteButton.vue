@@ -3,9 +3,9 @@
 </template>
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useSessionStore } from '@/stores/session'
-import { useWalletStore } from '@/stores/wallet'
-import { storeToRefs } from 'pinia'
+import { showLoginIfNeed } from '@/utils/common'
+import { checkResult, client } from '@/utils/client'
+import { ElMessage } from 'element-plus'
 
 // 假设这是您的Meme投票合约地址和ABI
 const MEME_VOTE_CONTRACT_ADDRESS = '0x...' // TODO: 请替换为您的合约地址
@@ -18,21 +18,21 @@ const props = defineProps<{
   memeId: number
 }>()
 
-const loginStore = useSessionStore()
-const walletStore = useWalletStore()
-
-const { current } = storeToRefs(loginStore)
-
 const isVoting = ref(false)
 
 async function onVote() {
-  // 检查是否已认证
-  if (!current.value?.user) {
-    // 如果未认证，则打开钱包让用户连接
-    walletStore.open()
-    return
+  if (!showLoginIfNeed()) {
+    const res = await client.get<{ total: number; left: number }>('/meme/vote/num')
+    if (checkResult(res)) {
+      if (res.data.left > 0) {
+        ElMessage.success('Vote success')
+      } else {
+        ElMessage.error('Vote max error')
+      }
+    } else {
+      ElMessage.error(res.message)
+    }
   }
-  console.log('aa')
   // return
 
   // // 如果已认证，则执行合约调用

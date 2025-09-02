@@ -1,5 +1,10 @@
 <template>
   <h1>Create Your Meme <span>0 Gas</span></h1>
+  <meme-vote-button :memeId="1">
+    <template #default="{ onVote, isVoting }">
+      <el-button type="primary" :disabled="isVoting" @click="onVote"> Vote </el-button>
+    </template>
+  </meme-vote-button>
   <div>
     <el-form :model="form" :rules="rules" ref="projectFormRef" label-position="top">
       <el-form-item label="Project Icon" prop="projectIcon">
