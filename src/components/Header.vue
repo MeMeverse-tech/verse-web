@@ -12,7 +12,11 @@
       <router-link to="/launch" active-class="active">Launch</router-link>
       <router-link to="/dashboard" active-class="active">Dashboard</router-link>
     </nav>
-    <wallet-address v-if="current?.user" />
+    <wallet-address v-if="current?.user">
+      <template #default="{ address }">
+        <span class="address">{{ address }}</span>
+      </template>
+    </wallet-address>
   </div>
 </template>
 
@@ -63,9 +67,18 @@ const { current } = storeToRefs(loginStore)
     transition: all 0.3s ease;
   }
   .active {
-    color: #FDC91A;
+    color: #fdc91a;
     font-weight: 900;
   }
 }
-</style>
 
+.address {
+  font-family: Inter;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0px;
+  color: #fff;
+}
+</style>
