@@ -9,6 +9,8 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     Connect: typeof import('./src/components/Connect.vue')['default']
+    DataTable: typeof import('./src/components/ui/DataTable/index.vue')['default']
+    Dialog: typeof import('./src/components/ui/Dialog/index.vue')['default']
     Dropdown: typeof import('./src/components/ui/Dropdown.vue')['default']
     ElButton: typeof import('element-plus/es')['ElButton']
     ElDialog: typeof import('element-plus/es')['ElDialog']
@@ -21,15 +23,24 @@ declare module 'vue' {
     ElImage: typeof import('element-plus/es')['ElImage']
     ElInput: typeof import('element-plus/es')['ElInput']
     ElOption: typeof import('element-plus/es')['ElOption']
+    ElPagination: typeof import('element-plus/es')['ElPagination']
     ElSelect: typeof import('element-plus/es')['ElSelect']
     ElUpload: typeof import('element-plus/es')['ElUpload']
     FileUpload: typeof import('./src/components/FileUpload.vue')['default']
+    Footer: typeof import('./src/components/Footer.vue')['default']
     Header: typeof import('./src/components/Header.vue')['default']
+    ImageUpload: typeof import('./src/components/ImageUpload/index.vue')['default']
     Layout: typeof import('./src/components/Layout.vue')['default']
+    Loading: typeof import('./src/components/ui/Loading/index.vue')['default']
     MemeTwitterPostButton: typeof import('./src/components/MemeTwitterPostButton.vue')['default']
     MemeVoteButton: typeof import('./src/components/MemeVoteButton.vue')['default']
+    NextIcon: typeof import('./src/components/ui/Pagination/NextIcon.vue')['default']
+    Pagination: typeof import('./src/components/ui/Pagination/index.vue')['default']
+    PrevIcon: typeof import('./src/components/ui/Pagination/PrevIcon.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    SvgIcon: typeof import('./src/components/SvgIcon.vue')['default']
+    Swiper: typeof import('./src/components/ui/Swiper/index.vue')['default']
     WalletAddress: typeof import('./src/components/WalletAddress.vue')['default']
   }
 }

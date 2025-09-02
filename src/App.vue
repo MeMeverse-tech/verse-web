@@ -11,7 +11,7 @@ import { client } from './utils/client'
     <router-view />
 
     <template #footer>
-      <div class="copyright">© 2024 My App</div>
+    	<Footer />
     </template>
   </Layout>
 </template>

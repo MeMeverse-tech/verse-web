@@ -1,5 +1,5 @@
 <template>
-  <div class="container">
+  <div class="app-container">
     <header class="header">
       <!-- 头部内容 -->
       <slot name="header"></slot>
@@ -18,27 +18,34 @@
 </template>
 
 <style scoped>
-.container {
+.app-container {
   display: flex;
+  background: #111111;
   flex-direction: column;
+  justify-content: space-between;
   min-height: 100vh;
 }
 
 .header {
-  height: 60px;
-  background: #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  left: 0;
+  background-color: rgba(32, 32, 32, 0.8);
+  backdrop-filter: blur(40px);
+  border-radius: 24px;
+  min-height: 100px;
+  margin: 16px 16px 0;
+  z-index: 10;
 }
 
 .content {
-  flex: 1;
-  padding: 20px;
+  flex: 1 1 0%;
   overflow: auto;
 }
 
 .footer {
-  height: 80px;
-  background: #f5f5f5;
-  padding: 20px;
+  display: flex;
+  margin: 32px auto 0;
+  width: 1216px;
 }
 </style>

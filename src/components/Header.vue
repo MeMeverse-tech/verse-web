@@ -1,11 +1,16 @@
 <template>
-  <div>
-    <nav class="flex gap-4">
-      <router-link to="/">Home</router-link>
-      <router-link :to="{ name: 'MemeCreate' }">Create</router-link>
-      <router-link to="/voting">Voting</router-link>
-      <router-link to="/launch">Launch</router-link>
-      <router-link to="/dashboard">Dashboard</router-link>
+  <div class="header-wrap">
+    <div class="logo-content">
+      <h1>
+        <a href="/" class="logo-title">memeverse</a>
+      </h1>
+    </div>
+    <nav class="nav-content">
+      <router-link to="/" active-class="active">Home</router-link>
+      <router-link :to="{ name: 'MemeCreate' }" active-class="active">Create</router-link>
+      <router-link to="/voting" active-class="active">Voting</router-link>
+      <router-link to="/launch" active-class="active">Launch</router-link>
+      <router-link to="/dashboard" active-class="active">Dashboard</router-link>
     </nav>
     <wallet-address v-if="current?.user" />
   </div>
@@ -20,10 +25,47 @@ const loginStore = useSessionStore()
 const { current } = storeToRefs(loginStore)
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 /* 您可以在这里为 header 添加特定的样式 */
-header {
-  padding: 1rem;
-  border-bottom: 1px solid #e2e8f0;
+.header-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100px;
+  padding-left: 24px;
+  padding-right: 24px;
+  font-family: 'Inter', sans-serif;
+}
+.logo-content {
+  width: 300px;
+  a {
+    display: block;
+    text-indent: -9999px;
+    background: url('@/assets/images/logo.png') no-repeat center left;
+    background-size: 300px auto;
+  }
+}
+.nav-content {
+  position: absolute;
+  left: 50%;
+  height: 100%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 16px;
+  line-height: 20px;
+  color: #fff;
+  font-weight: 500;
+  z-index: 2;
+  a {
+    transition: all 0.3s ease;
+  }
+  .active {
+    color: #FDC91A;
+    font-weight: 900;
+  }
 }
 </style>
+
