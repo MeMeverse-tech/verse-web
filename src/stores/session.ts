@@ -6,8 +6,8 @@ import { useWalletStore, type Wallet } from '@/stores/wallet'
 const STORE_TOKEN_KEY = 'token'
 
 enum TOKEN_CODE {
-  EXPIRE = 35002,
-  INVALID = 35001,
+  EXPIRE1 = 20001,
+  EXPIRE2 = 20002,
 }
 
 export interface User {
@@ -40,7 +40,7 @@ export const useSessionStore = defineStore('login', () => {
 
   client.addInterceptor('response', 'login', async (response: any) => {
     const apiResponse = response.data as ApiResponse
-    if ([TOKEN_CODE.EXPIRE, TOKEN_CODE.INVALID, 500, 401, 403].includes(apiResponse.code)) {
+    if ([TOKEN_CODE.EXPIRE2, TOKEN_CODE.EXPIRE1].includes(apiResponse.code)) {
       console.warn('认证异常:', apiResponse.message || 'Token无效或已过期')
       await logout()
       return Promise.reject(response)
@@ -119,6 +119,7 @@ export const useSessionStore = defineStore('login', () => {
    * 推出登陆
    */
   async function logout() {
+    console.log('ATTENTION LOGOUT')
     tokenManager.clear()
     await walletStore.disconnect()
     current.value = null
