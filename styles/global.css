@@ -1,2 +1,84 @@
 @import 'tailwindcss';
 @import 'element-plus/theme-chalk/index.css';
+
+@font-face {
+  font-family: 'Inter';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src:
+    url('@/assets/fonts/Inter-Regular.woff2') format('woff2'),
+    url('@/assets/fonts/Inter-Regular.woff') format('woff'),
+    url('@/assets/fonts/Inter-Regular.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('@/assets/fonts/Inter-Medium.woff2') format('woff2'),
+       url('@/assets/fonts/Inter-Medium.woff') format('woff'),
+       url('@/assets/fonts/Inter-Medium.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('@/assets/fonts/Inter-Bold.woff2') format('woff2'),
+       url('@/assets/fonts/Inter-Bold.woff') format('woff'),
+       url('@/assets/fonts/Inter-Bold.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  src: url('@/assets/fonts/Inter-Black.woff2') format('woff2'),
+       url('@/assets/fonts/Inter-Black.woff') format('woff'),
+       url('@/assets/fonts/Inter-Black.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'Roboto';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('@/assets/fonts/Roboto-regular.woff2') format('woff2'), 
+  url('@/assets/fonts/Roboto-regular.woff') format('woff'), 
+  url('@/assets/fonts/Roboto-regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Roboto';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('@/assets/fonts/Roboto-medium.woff2') format('woff2'), 
+  url('@/assets/fonts/Roboto-medium.woff') format('woff'), 
+  url('@/assets/fonts/Roboto-medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Roboto';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('@/assets/fonts/Roboto-bold.woff2') format('woff2'), 
+  url('@/assets/fonts/Roboto-bold.woff') format('woff'), 
+  url('@/assets/fonts/Roboto-bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Roboto';
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  src: url('@/assets/fonts/Roboto-black.woff2') format('woff2'), 
+  url('@/assets/fonts/Roboto-black.woff') format('woff'), 
+  url('@/assets/fonts/Roboto-black.ttf') format('truetype');
+}
+

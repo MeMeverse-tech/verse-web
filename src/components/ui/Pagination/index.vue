@@ -10,12 +10,17 @@
       :total="total"
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
-    />
+      :prev-icon="PrevIcon"
+      :next-icon="NextIcon"
+    >
+    </el-pagination>
   </div>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed } from 'vue';
+import PrevIcon from './PrevIcon.vue';
+import NextIcon from './NextIcon.vue';
 const props = defineProps({
   total: {
     require: true,

@@ -15,15 +15,9 @@ import { onMounted, onUnmounted } from 'vue'
 import type { ContractParams } from '@/stores/internal/providerType'
 const walletStore = useWalletStore()
 
-const { unmount, request } = client.bindComponent('index')
+const { unmount, request } = client.bindComponent()
 
-onMounted(async () => {
-  const result = await request({
-    url: '/meme/csky/hold',
-    method: 'GET',
-  })
-  console.log('Index', result)
-})
+onMounted(async () => {})
 
 onUnmounted(() => {
   unmount()

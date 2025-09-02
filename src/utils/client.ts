@@ -5,6 +5,12 @@ import axios, {
   type AxiosError,
 } from 'axios'
 
+let componentId = 0
+function useId(prefix = 'uid-'): string {
+  componentId++
+  return `${prefix}${componentId}`
+}
+
 // 定义token获取函数类型
 type TokenProvider = () => Promise<string | null>
 
@@ -16,7 +22,7 @@ interface RequestConfig extends AxiosRequestConfig {
 // 响应数据接口
 export interface ApiResponse<T = any> {
   code: number
-  debug: T
+  data: T
   message: string
 }
 
@@ -81,7 +87,8 @@ class Client {
   /**
    * 与组件生命周期绑定
    */
-  public bindComponent(componentId: string) {
+  public bindComponent() {
+    const componentId = useId()
     const controller = new AbortController()
     this.pendingQueue.set(componentId, controller)
 

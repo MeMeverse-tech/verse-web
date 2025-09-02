@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
-import { useLoginStore } from './login'
+import { useSessionStore } from './session'
 
 export const useUserStore = defineStore('user', () => {
-  const loginStore = useLoginStore()
+  const loginStore = useSessionStore()
   return {}
 })

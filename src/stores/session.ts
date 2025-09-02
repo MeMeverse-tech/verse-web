@@ -20,17 +20,23 @@ export interface Session {
   readonly user: User
   readonly token: string
 }
+export interface ChainInfo {
+  readonly tokenAddress: string
+  readonly chainName: string
+  readonly chainIcon: string
+  readonly tokenSymbol: string
+  readonly chainId: number
+  readonly explorerUrl: string
+  readonly tokenName: string
+  readonly rpcUrl: string
+}
 
-export const useLoginStore = defineStore('login', () => {
+export const useSessionStore = defineStore('login', () => {
   const walletStore = useWalletStore()
   const { account } = storeToRefs(walletStore)
-  const currentSession = ref<Session | null>(null)
+  const current = ref<Session | null>(null)
 
   const loginSuccessCallbacks: Array<() => void> = []
-
-  // 优化后的计算属性
-  const isAuthenticated = computed(() => !!currentSession.value?.token)
-  const user = computed(() => currentSession.value?.user)
 
   client.addInterceptor('response', 'login', async (response: any) => {
     const apiResponse = response.data as ApiResponse
@@ -52,13 +58,13 @@ export const useLoginStore = defineStore('login', () => {
       return
     }
     try {
-      let token = tokenManager.get()
+      let token = tokenManager.get(newAccount)
       if (token) {
         setUpToken(token)
-        currentSession.value = await getUser(token)
+        current.value = await getUser(token)
       } else {
         const session = await retrieveAuth()
-        currentSession.value = session
+        current.value = session
         setUpToken(session.token)
       }
     } catch (error) {
@@ -74,17 +80,18 @@ export const useLoginStore = defineStore('login', () => {
    */
   // 移除冗余 try-catch
   async function retrieveAuth(): Promise<Session> {
-    const config = await client.get<{ loginMessage: string }>('/user/config', {
+    const config = await client.get<{ signMessage: string; chains: ChainInfo[] }>('/config/sys', {
       requireToken: false,
     })
-    const message = config.debug.loginMessage.replace('{{address}}', account.value ?? '')
+    const message = config.data.signMessage.replace('{{address}}', account.value ?? '')
     const signature = await walletStore.getProvider().signMessage(message)
     const result = await client.post<Session>('/user/login', {
       requireToken: false,
       address: account.value ?? '',
       signature,
+      inviteCode: '7z9mhhtu',
     })
-    return result.debug
+    return result.data
   }
 
   function onLoginSuccess(callback: () => void) {
@@ -104,8 +111,8 @@ export const useLoginStore = defineStore('login', () => {
    * @returns User
    */
   async function getUser(token: string): Promise<Session> {
-    const result = await client.post<User>('/user/token')
-    return { user: result.debug, token }
+    const result = await client.post<User>('/user/info')
+    return { user: result.data, token }
   }
 
   /**
@@ -114,7 +121,7 @@ export const useLoginStore = defineStore('login', () => {
   async function logout() {
     tokenManager.clear()
     await walletStore.disconnect()
-    currentSession.value = null
+    current.value = null
   }
 
   function setUpToken(newToken: string) {
@@ -138,11 +145,11 @@ export const useLoginStore = defineStore('login', () => {
     },
     clear: () => {
       localStorage.removeItem(`${STORE_TOKEN_KEY}${account.value}`)
-      if (currentSession.value?.user.address) {
-        localStorage.removeItem(`${STORE_TOKEN_KEY}${currentSession.value?.user.address}`)
+      if (current.value?.user.address) {
+        localStorage.removeItem(`${STORE_TOKEN_KEY}${current.value?.user.address}`)
       }
       client.clearToken()
     },
   }
-  return { isAuthenticated, onLoginSuccess, user }
+  return { onLoginSuccess, current }
 })
