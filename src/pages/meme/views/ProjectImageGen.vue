@@ -1,18 +1,37 @@
 <script setup lang="ts">
-import { client } from '@/utils/client'
-import { shallowReactive } from 'vue'
+import { checkResult, client } from '@/utils/client'
+import { showLoginIfNeed } from '@/utils/common'
+import { onMounted, onUnmounted, shallowReactive } from 'vue'
 
 const emit = defineEmits(['confirm'])
+
+const { get, unmount } = client.bindComponent()
 
 const state = shallowReactive({
   dialogVisible: false,
   userInput: '',
   imageUrl: '',
+  total: 0,
+  left: 0,
+})
+
+onMounted(async () => {
+  const res = await get<{ total: number; left: number }>('/meme/ai/num')
+  if (checkResult(res)) {
+    state.total = res.data.total
+    state.left = res.data.left
+  }
+})
+
+onUnmounted(() => {
+  unmount()
 })
 
 const openDialog = () => {
-  state.userInput = ''
-  state.dialogVisible = true
+  if (!showLoginIfNeed()) {
+    state.userInput = ''
+    state.dialogVisible = true
+  }
 }
 
 const getImageUrl = async () => {
@@ -32,7 +51,9 @@ const getImageUrl = async () => {
     <div>
       <h4>Please enter a description</h4>
       <el-input v-model="state.userInput" placeholder="Enter a description" type="textarea" />
-      <el-button type="primary" @click="getImageUrl">Generate</el-button>
+      <el-button type="primary" @click="getImageUrl">
+        Generate {{ state.left }} / {{ state.total }}
+      </el-button>
       <div>
         <el-button @click="() => (state.dialogVisible = false)">Close</el-button>
         <el-button type="primary" @click="() => emit('confirm', state.imageUrl)">Confirm</el-button>
