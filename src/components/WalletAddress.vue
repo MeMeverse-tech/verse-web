@@ -1,6 +1,6 @@
 <template>
   <div v-if="current?.user">
-    {{ truncateInMiddle(current?.user?.address, 4) }}
+    <slot :address="address"> {{ address }} </slot>
   </div>
 </template>
 
@@ -9,9 +9,14 @@ import { storeToRefs } from 'pinia'
 import { useSessionStore } from '@/stores/session'
 import { truncateInMiddle } from '@/utils/string'
 import { useWalletStore } from '@/stores/wallet'
+import { computed } from 'vue'
 
 const loginStore = useSessionStore()
 const { current } = storeToRefs(loginStore)
+
+const address = computed(() => {
+  return truncateInMiddle(loginStore.current?.user?.address ?? '', 4)
+})
 
 const wallet = useWalletStore()
 

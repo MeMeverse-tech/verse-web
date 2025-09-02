@@ -1,81 +1,152 @@
 <template>
-  <h1>Create Your Meme <span>0 Gas</span></h1>
-  <meme-vote-button :memeId="1">
-    <template #default="{ onVote, isVoting }">
-      <el-button type="primary" :disabled="isVoting" @click="onVote"> Vote </el-button>
-    </template>
-  </meme-vote-button>
-  <div>
-    <el-form :model="form" :rules="rules" ref="projectFormRef" label-position="top">
-      <el-form-item label="Project Icon" prop="projectIcon">
-        <file-upload
-          @on-success="
-            (url: string) => {
-              form.memeUrl = url
-            }
-          "
-        >
-          <el-button type="primary">Select File</el-button>
-        </file-upload>
-        <el-image :src="form.memeUrl" fit="contain" width="100px" height="100px" />
-        <el-input v-model="form.memeUrl" placeholder="Enter Project Icon URL" />
+  <div class="w-[1000px] mx-auto">
+    <h1>Create Your Meme <span>0 Gas</span></h1>
+    <div class="visual-bg pt-[230px]">
+      <div class="form-bg rounded-4xl p-10">
+        <el-form :model="form" :rules="rules" ref="projectFormRef" label-position="top">
+          <el-form-item label="Project Icon" prop="memeUrl">
+            <div class="flex gap-10">
+              <div
+                class="w-[200px] h-[200px] rounded-2xl bg-[#262626] relative flex justify-center items-center overflow-clip"
+              >
+                <div class="flex flex-col justify-center items-center gap-2.5">
+                  <div class="rounded-[8px] overflow-clip">
+                    <img
+                      v-if="form.memeUrl"
+                      :src="form.memeUrl"
+                      fit="contain"
+                      class="w-[72px] h-[72px]"
+                    />
+                    <img v-else :src="emptyImage" class="w-[72px] h-[72px]" />
+                  </div>
+                  <span class="text-center leading-4 text-[rgba(255,255,255,0.6)]"
+                    >Jpeg / png / webp / gif <br />Max Size:5MB</span
+                  >
+                </div>
+                <file-upload
+                  class="absolute top-0 right-0 w-full h-full"
+                  @on-success="
+                    (url: string) => {
+                      form.memeUrl = url
+                    }
+                  "
+                >
+                  <template #trigger>
+                    <div
+                      class="rounded-2xl w-[200px] h-[200px] flex justify-center items-center"
+                    ></div>
+                  </template>
+                </file-upload>
+              </div>
+              <div class="w-[200px] h-[200px] rounded-2xl bg-[#262626]">
+                <ProjectImageGen @confirm="onAiImage">
+                  <template #default="{ open, isLoading }">
+                    <img :src="aiGenBtn" class="cursor-pointer" @click="open" />
+                  </template>
+                </ProjectImageGen>
+              </div>
+            </div>
+          </el-form-item>
 
-        <project-image-gen></project-image-gen>
-      </el-form-item>
+          <el-form-item label="Chains">
+            <div
+              class="flex gap-2 rounded-[10px] p-4 bg-[#FDC91A] justify-center items-center text-[rgba(17,17,17,1)]"
+            >
+              <img src="@/assets/images/chain-icon-97.png" width="24px" height="24px" />
+              <span class="leading-5 text-[16px]">BNB Chain</span>
+            </div>
+          </el-form-item>
 
-      <el-form-item label="Name" prop="name">
-        <el-input v-model="form.name" placeholder="Enter Project Name" />
-      </el-form-item>
+          <el-form-item label="Name" prop="name">
+            <div class="m-input-wrapper">
+              <input
+                autocomplete="off"
+                v-model="form.name"
+                placeholder="Enter Project Name"
+                class="input"
+              />
+            </div>
+          </el-form-item>
 
-      <el-form-item label="Chains">
-        <el-select v-model="form.chainId" multiple placeholder="Select Chains (Optional)">
-          <el-option label="Ethereum" value="ethereum"></el-option>
-          <el-option label="Polygon" value="polygon"></el-option>
-          <el-option label="Binance Smart Chain" value="bsc"></el-option>
-        </el-select>
-      </el-form-item>
+          <el-form-item label="Symbol" prop="symbol">
+            <div class="m-input-wrapper">
+              <input
+                autocomplete="off"
+                v-model="form.symbol"
+                placeholder="Enter Symbol"
+                class="input"
+              />
+            </div>
+          </el-form-item>
 
-      <el-form-item label="Symbol" prop="symbol">
-        <el-input v-model="form.symbol" placeholder="Enter Symbol" />
-      </el-form-item>
+          <el-form-item label="Description" prop="memeDesc">
+            <div class="m-textarea-wrapper">
+              <textarea
+                class="textarea resize-none"
+                v-model="form.memeDesc"
+                placeholder="Enter Description"
+              />
+            </div>
+          </el-form-item>
 
-      <el-form-item label="Description" prop="memeDesc">
-        <el-input type="textarea" v-model="form.memeDesc" placeholder="Enter Description" />
-      </el-form-item>
+          <el-form-item label="Twitter">
+            <div class="m-input-wrapper">
+              <input
+                autocomplete="off"
+                v-model="form.twitter"
+                placeholder="Twitter URL (Optional)"
+                class="input"
+              />
+            </div>
+          </el-form-item>
 
-      <el-form-item label="Twitter">
-        <el-input v-model="form.twitter" placeholder="Twitter URL (Optional)" />
-      </el-form-item>
+          <el-form-item label="Website">
+            <div class="m-input-wrapper">
+              <input
+                autocomplete="off"
+                v-model="form.website"
+                placeholder="Website URL (Optional)"
+                class="input"
+              />
+            </div>
+          </el-form-item>
 
-      <el-form-item label="Website">
-        <el-input v-model="form.website" placeholder="Website URL (Optional)" />
-      </el-form-item>
+          <el-form-item label="Telegram">
+            <div class="m-input-wrapper">
+              <input
+                autocomplete="off"
+                v-model="form.telegram"
+                placeholder="Telegram URL (Optional)"
+                class="input"
+              />
+            </div>
+          </el-form-item>
 
-      <el-form-item label="Telegram">
-        <el-input v-model="form.telegram" placeholder="Telegram URL (Optional)" />
-      </el-form-item>
-
-      <el-form-item>
-        <el-button type="primary" @click="submitForm">Submit</el-button>
-      </el-form-item>
-    </el-form>
+          <el-form-item>
+            <el-button type="primary" @click="submitForm">Submit</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { reactive, ref, shallowReactive } from 'vue'
-import ProjectImageGen from './views/ProjectImageGen.vue'
+import emptyImage from '@/assets/images/empty-img.png'
+import aiGenBtn from '@/assets/images/ai-gen-btn.png'
 
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { checkResult, client } from '@/utils/client'
 import { showLoginIfNeed } from '@/utils/common'
+import ProjectImageGen from './views/ProjectImageGen.vue'
 
 const projectFormRef = ref<FormInstance>()
 const form = shallowReactive({
   memeUrl: '',
-  name: '123',
-  symbol: '44',
-  memeDesc: '111',
+  name: '',
+  symbol: 'TTC',
+  memeDesc: '',
   chainId: 96,
   twitter: '',
   website: '',
@@ -83,6 +154,7 @@ const form = shallowReactive({
 })
 
 const rules = reactive<FormRules>({
+  memeUrl: [{ required: true, message: 'Project icon error', trigger: 'blur' }],
   tag: [{ required: true, message: 'Please input project icon', trigger: 'blur' }],
   name: [{ required: true, message: 'Please input project name', trigger: 'blur' }],
   symbol: [{ required: true, message: 'Please input symbol', trigger: 'blur' }],
@@ -106,6 +178,50 @@ const submitForm = async () => {
     }
   }
 }
+
+const onAiImage = (url: string) => {
+  form.memeUrl = url
+}
 </script>
 
-<style scoped></style>
+<style scoped>
+@reference "tailwindcss";
+.visual-bg {
+  background: transparent url('@/assets/images/meme-create-visual.png') top center/contain no-repeat;
+}
+.form-bg {
+  background: #1b1b1b url('@/assets/images/meme-form-bg-2.png') right top/contain no-repeat;
+  background-size: 382px 382px;
+  color: white;
+}
+.img {
+  @apply w-[72px] h-[72px] absolute top-0 left-0;
+}
+
+.m-input-wrapper {
+  @apply flex items-center w-full border h-[50px] p-[16px] rounded-[10px] border-[rgba(255,255,255,0.1)];
+  .input {
+    @apply border-0 focus:outline-0 text-[16px] w-full;
+  }
+}
+
+.m-textarea-wrapper {
+  @apply flex items-center w-full border h-[112px] p-[16px] rounded-[10px] border-[rgba(255,255,255,0.1)];
+  .textarea {
+    @apply border-0 focus:outline-0  text-[16px] w-full h-full leading-[16px] resize-none;
+  }
+}
+
+:deep(.el-form-item__label) {
+  font-family: Inter;
+  font-weight: 900;
+  font-style: Black;
+  font-size: 14px;
+  color: white;
+  line-height: 18px;
+  letter-spacing: 0px;
+}
+:deep(.el-form-item) {
+  margin-bottom: 32px;
+}
+</style>

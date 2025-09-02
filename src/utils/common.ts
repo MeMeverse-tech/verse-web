@@ -1,3 +1,4 @@
+import type { ContractParams } from '@/stores/internal/providerType'
 import { useSessionStore } from '@/stores/session'
 import { useWalletStore } from '@/stores/wallet'
 
@@ -17,4 +18,10 @@ export function showLoginIfNeed(): boolean {
     return true
   }
   return false
+}
+
+export function sendContract<T>(params: ContractParams) {
+  const wallet = useWalletStore()
+  const provider = wallet.getProvider()
+  return provider.callContract<T>(params)
 }

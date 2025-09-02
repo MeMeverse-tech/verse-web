@@ -3,7 +3,7 @@
 </template>
 <script setup lang="ts">
 import { ref } from 'vue'
-import { showLoginIfNeed } from '@/utils/common'
+import { sendContract, showLoginIfNeed } from '@/utils/common'
 import { checkResult, client } from '@/utils/client'
 import { ElMessage } from 'element-plus'
 
@@ -25,6 +25,14 @@ async function onVote() {
     const res = await client.get<{ total: number; left: number }>('/meme/vote/num')
     if (checkResult(res)) {
       if (res.data.left > 0) {
+        isVoting.value = true
+        const params = {
+          address: '',
+          methodName: 'vote',
+          args: [props.memeId],
+          abi: MEME_VOTE_CONTRACT_ABI,
+        }
+        const result = sendContract<number>(params)
         ElMessage.success('Vote success')
       } else {
         ElMessage.error('Vote max error')
@@ -33,32 +41,5 @@ async function onVote() {
       ElMessage.error(res.message)
     }
   }
-  // return
-
-  // // 如果已认证，则执行合约调用
-  // isVoting.value = true
-  // try {
-  //   const provider = await walletStore.getProvider()
-  //   if (!provider) {
-  //     throw new Error('获取 Provider 失败，请确保钱包已连接')
-  //   }
-
-  //   // 从 provider 获取签名者
-  //   const result = await provider.callContract({
-  //     address: '',
-  //     methodName: 'vote',
-  //     args: [props.memeId],
-  //     abi: MEME_VOTE_CONTRACT_ABI,
-  //   })
-
-  //   if (result.hasError) {
-  //   } else {
-  //   }
-  // } catch (error) {
-  //   console.error('投票失败:', error)
-  //   alert('投票失败，请查看控制台获取更多信息。')
-  // } finally {
-  //   isVoting.value = false
-  // }
 }
 </script>
