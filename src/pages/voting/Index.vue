@@ -1,7 +1,16 @@
 <template>
-  <div>
-    <h1>Voting Page</h1>
-    <div>
+  <div class="voting-container">
+    <div class="voting-hd">
+      <div class="voting-title">
+        <h2>Vote for Hottest meme</h2>
+        <router-link class="meme-create-btn" :to="{ name: 'MemeCreate' }">
+          <img src="@/assets/images/meme-create-btn.png"/>
+        </router-link>
+      </div>
+      <SwiperTopMeme/>
+    </div>
+    <div class="voting-bd">
+      <RankingTopMeme/>
       <Dropdown v-model="params.sortBy" v-model:options="sortOptions">
         <template #option="{ option }">
           <span class="text-amber-300">{{ option.label }}</span>
@@ -14,7 +23,10 @@
 <script setup lang="ts">
 import type { Meme } from '@/const/model/meme'
 import { client } from '@/utils/client'
-import { onMounted, onUnmounted, shallowReactive, watch } from 'vue'
+import { ref, onMounted, onUnmounted, shallowReactive, watch } from 'vue'
+import SwiperTopMeme from './views/SwiperTopMeme.vue';
+import RankingTopMeme from './views/RankingTopMeme.vue';
+
 import Dropdown from '@/components/ui/Dropdown.vue'
 
 const sortOptions = [
@@ -53,4 +65,45 @@ onMounted(() => {
 })
 </script>
 
-<style scoped></style>
+<style scoped lang="scss">
+.voting-container {
+  width: 1216px;
+  margin: 0 auto;
+}
+.voting-hd {
+  height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 33px;
+  h2 {
+    width: 392px;
+    height: 143px;
+    background: url('@/assets/images/meme-title.png') no-repeat center center;
+    background-size: 100% 100%;
+    position: relative;
+    margin-left: 25px;
+    &:after {
+      content: '';
+      display: block;
+      position: absolute;
+      height: 186px;
+      width: 265px;
+      right: -80px;
+      top: -8px;
+      background: url('@/assets/images/meme-ufo.png') no-repeat center center;
+      background-size: 100% 100%;
+    }
+  }
+  .meme-create-btn {
+    display: block;
+    width: 474px;
+    height: 88px;
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+  
+</style>

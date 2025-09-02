@@ -43,7 +43,7 @@ const handleSlideChange = (index: number) => {
 .banner-section{
 	width: 1216px;
 }
-.swiper-banner {
-	
+.swiper-banner :deep(.swiper){
+	border-radius: 32px;
 }
 </style>

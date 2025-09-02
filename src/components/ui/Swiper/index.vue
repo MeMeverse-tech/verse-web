@@ -1,17 +1,22 @@
 <template>
   <div class="swiper-container" :class="containerClass">
-    <!-- 核心Swiper组件 -->
     <Swiper
       :modules="modules"
       :direction="direction"
       :loop="loop"
+      :height="height"
+      :effect="effect"
       :autoplay="autoplay ? autoplayOptions : false"
       :slides-per-view="slidesPerView"
       :space-between="spaceBetween"
       :navigation="navigation ? navigationOptions : false"
       :pagination="pagination ? paginationOptions : false"
+      :coverflow-effect="effect === 'coverflow' ? coverflowEffect : undefined"
       :scrollbar="scrollbar ? scrollbarOptions : false"
       :speed="speed"
+      :grab-cursor="grabCursor" 
+      :initial-slide="initialSlide"
+      :centered-slides="centeredSlides"
       @swiper="handleSwiperInstance"
       @slide-change="handleSlideChange"
     >
@@ -71,7 +76,8 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { Swiper, SwiperSlide } from 'swiper/vue';
-import type { Swiper as SwiperInstance, SwiperOptions } from 'swiper';
+import type { Swiper as SwiperInstance, SwiperOptions, CoverflowEffectOption } from 'swiper';
+
 // 导入需要的模块
 import {
   Autoplay,
@@ -80,7 +86,8 @@ import {
   Scrollbar,
   A11y,
   EffectFade,
-  EffectCube
+  EffectCube,
+  EffectCoverflow
 } from 'swiper/modules';
 // 导入基础样式
 import 'swiper/css';
@@ -91,6 +98,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/scrollbar';
 import 'swiper/css/effect-fade';
 import 'swiper/css/effect-cube';
+import 'swiper/css/effect-coverflow';
 
 // 定义幻灯片数据类型
 export interface SlideData {
@@ -112,6 +120,8 @@ interface SwiperBannerProps {
   autoplay?: boolean;
   // 自动播放配置（autoplay为true时生效）
   autoplayOptions?: SwiperOptions['autoplay'];
+  // 高度
+  height?: number,
   // 每页显示数量
   slidesPerView?: number;
   // 轮播项间距（px）
@@ -137,11 +147,19 @@ interface SwiperBannerProps {
   // 切换动画时长（ms）
   speed?: number;
   // 轮播效果：slide/fade/cube
-  effect?: 'slide' | 'fade' | 'cube';
+  effect?: 'slide' | 'fade' | 'cube' | 'coverflow';
+  // coverflow效果配置（effect为coverflow时生效）
+  coverflowEffect?: CoverflowEffectOption;
   // 容器额外类名
   containerClass?: string;
 
   slides?: SlideData[];
+  // 鼠标悬停时是否显示抓手光标
+  grabCursor?: boolean;
+  // 是否居中显示当前slide（适合多slide显示）
+  centeredSlides?: boolean;
+  // 初始展示的slide索引（默认0，设置为1即展示第二个）
+  initialSlide?: number;
 }
 
 // 定义默认属性
@@ -168,10 +186,21 @@ const props = withDefaults(defineProps<SwiperBannerProps>(), {
   scrollbarOptions: () => ({
     draggable: true
   }),
+  height: null,
   speed: 300,
   effect: 'slide',
+  coverflowEffect: () => ({
+    rotate: 0,
+    stretch: 0,
+    depth: 0,
+    modifier: 1,
+    slideShadows: true
+  }),
   containerClass: '',
   slides: [],
+  grabCursor: false,  // 默认不启用抓手光标
+  centeredSlides: false, // 默认不居中显示（单slide时可不启用）
+  initialSlide: 1,
 });
 
 const modules = [A11y];
@@ -186,6 +215,7 @@ if (props.scrollbar) modules.push(Scrollbar);
 // 动画效果模块
 if (props.effect === 'fade') modules.push(EffectFade);
 if (props.effect === 'cube') modules.push(EffectCube);
+if (props.effect === 'coverflow') modules.push(EffectCoverflow);
 
 // 定义事件
 const emit = defineEmits<{
@@ -230,6 +260,13 @@ defineExpose({
   position: relative;
 }
 
+.swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 :deep(.swiper-pagination-bullet) {
   width: 8px;
   height: 8px;
@@ -258,6 +295,15 @@ defineExpose({
   font-size: 16px;
   font-weight: bold;
 }
+:deep(.swiper-grab) {
+  cursor: grab;
+}
+
+:deep(.swiper-grabbing) {
+  cursor: grabbing;
+  user-select: none; 
+}
+
 .swiper-ct-pagination {
   display: flex;
   justify-content: center;

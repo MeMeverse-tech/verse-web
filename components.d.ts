@@ -34,13 +34,16 @@ declare module 'vue' {
     Loading: typeof import('./src/components/ui/Loading/index.vue')['default']
     MemeTwitterPostButton: typeof import('./src/components/MemeTwitterPostButton.vue')['default']
     MemeVoteButton: typeof import('./src/components/MemeVoteButton.vue')['default']
+    NextButton: typeof import('./src/components/ui/Swiper/NextButton.vue')['default']
     NextIcon: typeof import('./src/components/ui/Pagination/NextIcon.vue')['default']
     Pagination: typeof import('./src/components/ui/Pagination/index.vue')['default']
+    PrevButton: typeof import('./src/components/ui/Swiper/PrevButton.vue')['default']
     PrevIcon: typeof import('./src/components/ui/Pagination/PrevIcon.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     SvgIcon: typeof import('./src/components/SvgIcon.vue')['default']
     Swiper: typeof import('./src/components/ui/Swiper/index.vue')['default']
+    Swiper3: typeof import('./src/components/ui/Swiper3/index.vue')['default']
     WalletAddress: typeof import('./src/components/WalletAddress.vue')['default']
   }
 }
