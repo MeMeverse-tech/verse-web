@@ -1,7 +1,7 @@
 <template>
 	<div class="ranking-section">
 		<h2>Top3 memes of this week</h2>
-		<div class="ranking-main">
+		<div class="ranking-main" @click="handleClick">
 			<p>Will receive a reward of 1000000 gem</p>
 			<ul class="meme-list">
 				<li 
@@ -28,7 +28,10 @@
 	</div>
 </template>
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref } from 'vue';
+import { useRouter } from "vue-router";
+
+const router = useRouter();
 // 轮播数据
 const dataList = ref([
   {
@@ -65,6 +68,10 @@ const dataList = ref([
   	statusFlag: 1
   }
 ]);
+
+function handleClick() {
+	router.push('/ranking');
+}
 </script>
 <style scoped lang="scss">
 .ranking-section {
@@ -82,6 +89,7 @@ const dataList = ref([
 	margin-top: 24px;
 	padding: 32px;
 	overflow: hidden;
+	cursor: pointer;
 	border: 1px solid;
 	border-image-source: 
 		linear-gradient(135deg, #FFC500 0%, #FF52F6 100%),
@@ -101,108 +109,107 @@ const dataList = ref([
 	align-items: center;
 	gap: 16px;
 	margin-top: 12px;
-	.meme-item {
-		flex: 1;
-		background-color: #111;
-		border-radius: 16px;
-		overflow: hidden;
-		height: 112px;
-		display: flex;
-		flex-wrap: nowrap;
-		padding: 16px;
-		gap: 16px;
-		.meme-image {
-			width: 80px;
-			height: 80px;
-			border-radius: 8px;
-			border: 1px solid;
-			padding: 3px;
-			overflow: hidden;
-			flex-shrink: 0;
-			img {
-				width: 100%;
-				height: 100%;
-				border-radius: 6px;
-			}
-		}
-		.meme-info {
-			color: #fff;
-			display: flex;
-			flex-direction: column;
-			justify-content: space-between;
-			flex: 1 1 0;
-			.meme-ticker {
-				font-family: 'Inter', sans-serif;
-				font-size: 18px;
-				line-height: 22px;
-				font-weight: 900;
-				word-break: break-all;
-			}
-			.meme-votenum {
-				word-break: break-all;
-				em {
-					font-family: 'Anton-Regular', sans-serif;
-					color: #FDC91A;
-					font-size: 32px;
-					line-height: 48px;
-					font-style: normal;
-				}
-				label {
-					font-family: 'Inter', sans-serif;
-					color: rgba(255, 255, 255, 0.6);
-					font-weight: 400;
-					font-size: 14px;
-					line-height: 18px;
-					margin-left: 8px;
-				}
-			}
-		}
-		&::after {
-			content: '';
-			display: block;
-			right: 0;
-			width: 92px;
-			height: 80px;
-			flex-shrink: 0;
-		}
-		&[data-rank="1"] {
-			background-image: url('@/assets/images/ranking-deck-1.png');
-			background-size: 373px 112px;
-			background-position: right bottom;
-			&::after{
-				background: url('@/assets/images/ranking-icon-1.png') no-repeat;
-				background-size: 100% 100%;
-			}
-			.meme-image {
-				border-color: #FCC200;
-			}
-		}
-		&[data-rank="2"] {
-			background-image: url('@/assets/images/ranking-deck-2.png');
-			background-size: 373px 112px;
-			background-position: right bottom;
-			&::after{
-				background: url('@/assets/images/ranking-icon-2.png') no-repeat;
-				background-size: 100% 100%;
-			}
-			.meme-image {
-				border-color: #94C5D5;
-			}
-		}
-		&[data-rank="3"] {
-			background-image: url('@/assets/images/ranking-deck-3.png');
-			background-size: 373px 112px;
-			background-position: right bottom;
-			&::after{
-				background: url('@/assets/images/ranking-icon-3.png') no-repeat;
-				background-size: 100% 100%;
-			}
-			.meme-image {
-				border-color: #C18259;
-			}
-		}
-
-	}
 }
 
+.meme-item {
+	flex: 1;
+	background-color: #111;
+	border-radius: 16px;
+	overflow: hidden;
+	height: 112px;
+	display: flex;
+	flex-wrap: nowrap;
+	padding: 16px;
+	gap: 16px;
+	.meme-image {
+		width: 80px;
+		height: 80px;
+		border-radius: 8px;
+		border: 1px solid;
+		padding: 3px;
+		overflow: hidden;
+		flex-shrink: 0;
+		img {
+			width: 100%;
+			height: 100%;
+			border-radius: 6px;
+		}
+	}
+	.meme-info {
+		color: #fff;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		flex: 1 1 0;
+		.meme-ticker {
+			font-family: 'Inter', sans-serif;
+			font-size: 18px;
+			line-height: 22px;
+			font-weight: 900;
+			word-break: break-all;
+		}
+		.meme-votenum {
+			word-break: break-all;
+			em {
+				font-family: 'Anton-Regular', sans-serif;
+				color: #FDC91A;
+				font-size: 32px;
+				line-height: 48px;
+				font-style: normal;
+			}
+			label {
+				font-family: 'Inter', sans-serif;
+				color: rgba(255, 255, 255, 0.6);
+				font-weight: 400;
+				font-size: 14px;
+				line-height: 18px;
+				margin-left: 8px;
+			}
+		}
+	}
+	&::after {
+		content: '';
+		display: block;
+		right: 0;
+		width: 92px;
+		height: 80px;
+		flex-shrink: 0;
+	}
+	&[data-rank="1"] {
+		background-image: url('@/assets/images/ranking-deck-1.png');
+		background-size: 373px 112px;
+		background-position: right bottom;
+		&::after{
+			background: url('@/assets/images/ranking-icon-1.png') no-repeat;
+			background-size: 100% 100%;
+		}
+		.meme-image {
+			border-color: #FCC200;
+		}
+	}
+	&[data-rank="2"] {
+		background-image: url('@/assets/images/ranking-deck-2.png');
+		background-size: 373px 112px;
+		background-position: right bottom;
+		&::after{
+			background: url('@/assets/images/ranking-icon-2.png') no-repeat;
+			background-size: 100% 100%;
+		}
+		.meme-image {
+			border-color: #94C5D5;
+		}
+	}
+	&[data-rank="3"] {
+		background-image: url('@/assets/images/ranking-deck-3.png');
+		background-size: 373px 112px;
+		background-position: right bottom;
+		&::after{
+			background: url('@/assets/images/ranking-icon-3.png') no-repeat;
+			background-size: 100% 100%;
+		}
+		.meme-image {
+			border-color: #C18259;
+		}
+	}
+}
 </style>

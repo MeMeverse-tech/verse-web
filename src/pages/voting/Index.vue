@@ -11,11 +11,14 @@
     </div>
     <div class="voting-bd">
       <RankingTopMeme/>
-      <Dropdown v-model="params.sortBy" v-model:options="sortOptions">
-        <template #option="{ option }">
-          <span class="text-amber-300">{{ option.label }}</span>
-        </template>
-      </Dropdown>
+      <MemeList
+        :dataList="dataList"
+        :loading="loading"
+        :show-filters="true"
+        :show-pagination="true"
+        @refresh="fetchData"
+      >
+      </MemeList>
     </div>
   </div>
 </template>
@@ -26,6 +29,7 @@ import { client } from '@/utils/client'
 import { ref, onMounted, onUnmounted, shallowReactive, watch } from 'vue'
 import SwiperTopMeme from './views/SwiperTopMeme.vue';
 import RankingTopMeme from './views/RankingTopMeme.vue';
+import MemeList from './views/MemeList.vue';
 
 import Dropdown from '@/components/ui/Dropdown.vue'
 
@@ -45,12 +49,24 @@ const params = shallowReactive({
   limit: 10,
 })
 
+
+const loading = ref(false);
+const dataList = ref([]);
+
 const fetchData = async () => {
+  loading.value = true;
+
   const res = await client.get<Meme[]>('/meme/list', {
     params: params,
     requireToken: false,
   })
-  console.log('Data fetched:', res)
+
+  if (res.code == 200) {
+    dataList.value = res.data?.list;
+  }
+
+  loading.value = false;
+  console.log('Data fetched:', dataList.value);
 }
 
 // 监听排序变化，重新获取数据
@@ -104,6 +120,12 @@ onMounted(() => {
       height: 100%;
     }
   }
+}
+
+.voting-bd {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
 }
   
 </style>
