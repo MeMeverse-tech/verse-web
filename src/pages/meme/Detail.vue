@@ -1,6 +1,13 @@
 <template>
-  <div class="text-white">
-    <h1>Meme 详情</h1>
+  <div class="w-[1216px] text-white mx-auto flex gap-4 mt-8">
+    <div class="flex flex-col gap-2 sm:w-[646px]">
+      <meme-detail-card :meme="state.data" />
+      <vote-history :meme-id="id" />
+    </div>
+    <div>
+      <heat-history :meme-id="id" />
+    </div>
+    <!-- <h1>Meme 详情</h1>
     <p v-if="id">Meme ID: {{ id }}</p>
     <div v-if="state.loading" :loading="state.loading">Loading</div>
     <div v-else>
@@ -8,7 +15,7 @@
     </div>
 
     <vote-history :meme-id="id" />
-    <heat-history :meme-id="id" />
+    <heat-history :meme-id="id" /> -->
   </div>
 </template>
 

@@ -1,15 +1,31 @@
 <template>
-  <h1>----投票历史</h1>
-  <el-table :data="state.data">
-    <el-table-column prop="point" label="Name" />
-    <el-table-column prop="voter" label="Voter" />
-    <el-table-column prop="createTime" label="Create Time" />
-  </el-table>
+  <div class="meme-detail-box text-white flex-col">
+    <h1 class="text-[20px] font-black leading-[24px]">Vote History</h1>
+    <div>
+      <div class="grid grid-cols-3 px-3 text-[rgba(255,255,255,0.6)] h-[26px]">
+        <span>User</span>
+        <span class="text-center">Num</span>
+        <span class="text-right">Vote Time</span>
+      </div>
+      <div
+        v-for="item in state.data"
+        class="grid grid-cols-3 px-3 text-white h-[42px] rounded-lg items-center hover:bg-[rgba(255,255,255,0.1)]"
+      >
+        <div>{{ formatAddress(item.voter) }}</div>
+        <div class="text-center">{{ item.point }}11</div>
+        <div class="text-right text-[rgba(255,255,255,0.6)]">
+          {{ formatTime(item.createTime * 1000) }}
+        </div>
+      </div>
+    </div>
+  </div>
 </template>
 <script setup lang="ts">
 import type { PageResponse } from '@/const/model/page'
 import { checkResult, client } from '@/utils/client'
+import { formatAddress, formatTime } from '@/utils/string'
 import { onMounted, onUnmounted, shallowReactive } from 'vue'
+
 const props = defineProps<{
   memeId: number
 }>()

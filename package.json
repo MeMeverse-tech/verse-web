@@ -20,6 +20,7 @@
     "@reown/appkit-wallet-button": "^1.8.1",
     "@tailwindcss/vite": "^4.1.12",
     "axios": "^1.11.0",
+    "dayjs": "^1.11.18",
     "element-plus": "^2.11.1",
     "ethers": "^6.15.0",
     "pinia": "^3.0.3",

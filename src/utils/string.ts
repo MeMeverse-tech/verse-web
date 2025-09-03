@@ -1,4 +1,5 @@
 import { ethers } from 'ethers'
+import dayjs from 'dayjs'
 
 /**
  * 格式化地址显示
@@ -119,4 +120,14 @@ export const truncateInMiddle = (str: string, endsLength: number): string => {
     return str || ''
   }
   return `${str.substring(0, endsLength)}...${str.substring(str.length - endsLength)}`
+}
+
+/**
+ * Formats a timestamp into a string.
+ * @param timestamp - The timestamp to format (in milliseconds).
+ * @param format - The desired format string. Defaults to 'YYYY-MM-DD HH:mm:ss'.
+ * @returns The formatted time string.
+ */
+export function formatTime(timestamp: number, format = 'YYYY-MM-DD HH:mm:ss'): string {
+  return dayjs(timestamp).format(format)
 }
