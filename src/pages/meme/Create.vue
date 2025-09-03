@@ -50,7 +50,7 @@
 
           <el-form-item label="Chains">
             <div
-              class="flex gap-2 rounded-[10px] p-4 bg-[#FDC91A] justify-center items-center text-[rgba(17,17,17,1)]"
+              class="flex gap-2 rounded-full p-4 border border-[#FDC91A] bg-[rgba(253,201,26,0.15)] justify-center items-center"
             >
               <img src="@/assets/images/chain-icon-97.png" width="24px" height="24px" />
               <span class="leading-5 text-[16px]">BNB Chain</span>
@@ -123,7 +123,12 @@
           </el-form-item>
 
           <el-form-item>
-            <el-button type="primary" @click="submitForm">Submit</el-button>
+            <div
+              class="flex justify-center items-center w-full h-[52px] bg-[#FDC91A] rounded-full text-black text-base cursor-pointer"
+              @click="submitForm"
+            >
+              Create
+            </div>
           </el-form-item>
         </el-form>
       </div>
@@ -170,12 +175,8 @@ const submitForm = async () => {
       if (checkResult(res)) {
         ElMessage.success('Create success!')
       } else {
-        ElMessage.error(`Create failed! reason:${res.message}`)
       }
-    } catch (error) {
-      console.log('Form validation failed:', error)
-      ElMessage.error('Form validation failed, please check the fields.')
-    }
+    } catch (error) {}
   }
 }
 
@@ -201,14 +202,14 @@ const onAiImage = (url: string) => {
 .m-input-wrapper {
   @apply flex items-center w-full border h-[50px] p-[16px] rounded-[10px] border-[rgba(255,255,255,0.1)];
   .input {
-    @apply border-0 focus:outline-0 text-[16px] w-full;
+    @apply border-0 focus:outline-0 text-[16px] w-full placeholder:text-[rgba(255,255,255,0.4)];
   }
 }
 
 .m-textarea-wrapper {
   @apply flex items-center w-full border h-[112px] p-[16px] rounded-[10px] border-[rgba(255,255,255,0.1)];
   .textarea {
-    @apply border-0 focus:outline-0  text-[16px] w-full h-full leading-[16px] resize-none;
+    @apply border-0 focus:outline-0  text-[16px] w-full h-full leading-[16px] resize-none placeholder:text-[rgba(255,255,255,0.4)];
   }
 }
 
@@ -221,7 +222,11 @@ const onAiImage = (url: string) => {
   line-height: 18px;
   letter-spacing: 0px;
 }
-:deep(.el-form-item) {
+:deep(.el-form-item:not(:last-child)) {
   margin-bottom: 32px;
+}
+
+:deep(.el-form-item:last-child) {
+  margin-bottom: 0;
 }
 </style>
