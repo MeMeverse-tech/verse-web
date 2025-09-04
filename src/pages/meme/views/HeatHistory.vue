@@ -12,20 +12,20 @@
           <div class="flex flex-col gap-1">
             <div class="flex gap-2 items-center justify-between">
               <div class="flex items-center gap-2">
-                <h1 class="whitespace-nowrap">{{ item.nickName }}</h1>
+                <span class="text-[16px] font-black leading-[20px]">{{ item.nickName }}</span>
 
                 <div
                   class="text-[rgba(255,255,255,0.6)] text-[14px] flex flex-nowrap flex-1 shrink"
                 >
                   <div class="shrink truncate">@{{ item.account }}</div>
-                  <div>·</div>
+                  <div class="mx-1">·</div>
                   <div class="whitespace-nowrap">
                     {{ formatTime(item.publishTime * 1000, 'MMM D h:mm a') }}
                   </div>
                 </div>
               </div>
               <div class="flex gap-1 shrink items-center">
-                <span>10.11</span>
+                <span class="font-black text-[#FDC91A] text-[14px]">10.11</span>
                 <div class="w-[14px] h-[14px]">
                   <svg-icon icon-class="heat" style="width: 100%; height: 100%" />
                 </div>
@@ -34,9 +34,14 @@
             <p class="text-[14px] leading-[160%]">
               {{ item.content }}
             </p>
-            <div></div>
           </div>
-          <img :src="item.imageList" alt="" class="w-full h-[200px] rounded-lg" />
+          <!-- <img :src="item.imageList" alt="" class="w-ful rounded-2xl" /> -->
+          <img
+            src="https://pbs.twimg.com/media/GzLh5YEW0AAMMws?format=jpg&name=medium"
+            alt=""
+            srcset=""
+            class="rounded-2xl"
+          />
         </div>
       </div>
     </div>

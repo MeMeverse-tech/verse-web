@@ -102,9 +102,10 @@
 w3m-modal {
   z-index: 9999;
 }
+
 .meme-detail-box {
   @apply p-8 rounded-4xl gap-6 bg-[rgba(45,49,55,0.08)] flex;
-  h1 {
+  > h1 {
     @apply text-[20px] font-black leading-[24px];
   }
 }

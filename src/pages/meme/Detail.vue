@@ -1,7 +1,8 @@
 <template>
   <div class="w-[1216px] text-white mx-auto flex gap-4 mt-8 items-stretch">
     <div class="flex flex-col gap-2 sm:w-[646px]">
-      <meme-detail-card :meme="state.data" />
+      <meme-detail-card-skeleton v-if="state.loading" />
+      <meme-detail-card v-else :meme="state.data" />
       <vote-history :meme-id="id" class="flex-1" />
     </div>
     <div class="flex flex-col gap-2 sm:w-[554px]">
@@ -29,6 +30,7 @@ import MemeDetailCard from './views/MemeDetailCard.vue'
 import { checkResult, client } from '@/utils/client'
 import { onMounted, onUnmounted, reactive, shallowReactive } from 'vue'
 import type { MemeDetail } from '@/const/model/meme'
+import MemeDetailCardSkeleton from './views/MemeDetailCardSkeleton.vue'
 
 const props = defineProps<{
   id: number
