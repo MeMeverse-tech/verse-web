@@ -8,6 +8,7 @@
       :page-sizes="pageSizes"
       :pager-count="pagerCount"
       :total="total"
+      :disabled="disabled"
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
       :prev-icon="PrevIcon"
@@ -26,11 +27,11 @@ const props = defineProps({
     require: true,
     type: Number
   },
-  page: {
+  currentPage: {
     type: Number,
     default: 1
   },
-  limit: {
+  pageSize: {
     type: Number,
     default: 20
   },
@@ -56,24 +57,28 @@ const props = defineProps({
   hidden: {
     type: Boolean,
     default: false
+  },
+  disabled: {
+    type: Boolean,
+    default: false
   }
 })
 
 const emit = defineEmits()
 const currentPage = computed({
   get() {
-    return props.page
+    return props.currentPage
   },
   set(val) {
-    emit('update:page', val)
+    emit('update:currentPage', val)
   }
 })
 const pageSize = computed({
   get() {
-    return props.limit
+    return props.pageSize
   },
   set(val){
-    emit('update:limit', val)
+    emit('update:pageSize', val)
   }
 })
 
@@ -81,17 +86,37 @@ function handleSizeChange(val) {
   if (currentPage.value * val > props.total) {
     currentPage.value = 1
   }
-  emit('pagination', { page: currentPage.value, limit: val })
+  emit('pagination', { currentPage: currentPage.value, pageSize: val })
 }
 
 function handleCurrentChange(val) {
-  emit('pagination', { page: val, limit: pageSize.value })
+  emit('pagination', { currentPage: val, pageSize: pageSize.value })
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .pagination-container {
-
+  :deep(.el-pagination) {
+    --el-pagination-button-bg-color: rgba(255, 255, 255, 0.1);
+    --el-pagination-button-disabled-color: rgba(255, 255, 255, 0.3);
+    --el-pagination-button-color: rgba(255, 255, 255, 0.8);
+    --el-pagination-hover-color:  rgba(255, 255, 255, 1);
+    --el-color-primary: rgba(255, 255, 255, 0.1); 
+    --el-disabled-bg-color: rgba(255, 255, 255, 0.1);
+    --el-fill-color-blank: rgba(255, 255, 255, 0.1); 
+    --el-pagination-font-size: 16px; 
+    --el-pagination-button-width: 36px;
+    --el-pagination-button-height: 36px;
+    --el-pagination-border-radius: 8px;
+    .el-pagination.is-background .el-pager li.is-active {
+      font-weight: bold;
+    }
+    .el-pagination.is-background .btn-next, 
+    .el-pagination.is-background .btn-prev, 
+    .el-pagination.is-background .el-pager li {
+      margin: 0 6px;
+    }
+  }
 }
 .pagination-container.hidden {
   display: none;

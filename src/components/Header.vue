@@ -36,7 +36,7 @@ const { current } = storeToRefs(loginStore)
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 100px;
+  height: 84px;
   padding-left: 24px;
   padding-right: 24px;
   font-family: 'Inter', sans-serif;

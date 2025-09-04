@@ -26,11 +26,11 @@ const handleCommand = (command: number | string | object) => {
 
 <template>
   <el-dropdown @command="handleCommand">
-    <span class="el-dropdown-link">
+    <span class="el-dropdown--link">
       <slot>
         {{ currentLabel }}
       </slot>
-      <el-icon class="el-icon--right"><arrow-down /></el-icon>
+      <svg-icon class="el-icon--right" icon-class="arrow-up"></svg-icon>
     </span>
     <template #dropdown>
       <el-dropdown-menu>
@@ -49,4 +49,16 @@ const handleCommand = (command: number | string | object) => {
   </el-dropdown>
 </template>
 
-<style scoped></style>
+<style scoped>
+.el-dropdown--link {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  outline: 0 none;
+  cursor: pointer;
+  height: 100%;
+}
+.el-icon--right {
+  margin-left: 6px;
+}
+</style>

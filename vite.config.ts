@@ -39,6 +39,8 @@ export default defineConfig(({ mode }) => {
     dev: {},
     server: {
       cors: true,
+      host: true,
+      port: 8888,
       proxy: {
         '/api': {
           target: env.VITE_API_BASE, // 1. 目标域名

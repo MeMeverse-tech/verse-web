@@ -6,6 +6,7 @@ import { auth } from './plugins/auth'
 import { autoSwitch } from './plugins/autoSwitch'
 import 'virtual:svg-icons-register'
 
+
 const app = createApp(App)
 
 app.use(router)

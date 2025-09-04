@@ -43,7 +43,15 @@ const handleSlideChange = (index: number) => {
 .banner-section{
 	width: 1216px;
 }
-.swiper-banner {
-	
+.swiper-banner :deep(.swiper){
+	border-radius: 32px;
+  .swiper-slide {
+    border-radius: 32px;
+    border: double 1px transparent;
+    background-image: linear-gradient(#000000, #000000), linear-gradient(45deg, #FCC819, #FF62EF);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    padding: 4px;
+  }
 }
 </style>

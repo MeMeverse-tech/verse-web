@@ -89,6 +89,19 @@
     url('@/assets/fonts/Roboto-black.ttf') format('truetype');
 }
 
+@font-face {
+  font-family: 'Anton-Regular';
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+  src: url('@/assets/fonts/Anton-Regular.woff2') format('woff2'),
+       url('@/assets/fonts/Anton-Regular.woff') format('woff'),
+       url('@/assets/fonts/Anton-Regular.ttf') format('truetype');
+}
+w3m-modal {
+  z-index: 9999;
+}
 .meme-detail-box {
   @apply p-8 rounded-4xl gap-6 bg-[rgba(45,49,55,0.08)] flex;
 }
+

@@ -33,7 +33,7 @@
   background-color: rgba(32, 32, 32, 0.8);
   backdrop-filter: blur(40px);
   border-radius: 24px;
-  min-height: 100px;
+  min-height: 84px;
   margin: 16px 16px 0;
   z-index: 10;
 }
