@@ -76,7 +76,11 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { Swiper, SwiperSlide } from 'swiper/vue';
-import type { Swiper as SwiperInstance, SwiperOptions, CoverflowEffectOption } from 'swiper';
+import type { 
+  Swiper as SwiperInstance, 
+  SwiperOptions, 
+  CoverflowEffectOptions 
+} from 'swiper/types';
 
 // 导入需要的模块
 import {
@@ -149,7 +153,7 @@ interface SwiperBannerProps {
   // 轮播效果：slide/fade/cube
   effect?: 'slide' | 'fade' | 'cube' | 'coverflow';
   // coverflow效果配置（effect为coverflow时生效）
-  coverflowEffect?: CoverflowEffectOption;
+  coverflowEffect?: CoverflowEffectOptions;
   // 容器额外类名
   containerClass?: string;
 
@@ -186,7 +190,7 @@ const props = withDefaults(defineProps<SwiperBannerProps>(), {
   scrollbarOptions: () => ({
     draggable: true
   }),
-  height: null,
+  height: undefined,
   speed: 300,
   effect: 'slide',
   coverflowEffect: () => ({
@@ -196,8 +200,8 @@ const props = withDefaults(defineProps<SwiperBannerProps>(), {
     modifier: 1,
     slideShadows: true
   }),
+  slides: () => [],
   containerClass: '',
-  slides: [],
   grabCursor: false,  // 默认不启用抓手光标
   centeredSlides: false, // 默认不居中显示（单slide时可不启用）
   initialSlide: 1,

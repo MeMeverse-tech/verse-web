@@ -38,8 +38,16 @@ const { createReactiveRequest, unmount } = client.bindComponent()
 
 const router = useRouter();
 const loading = ref(false);
+
+interface SlideData {
+  image: string;
+  id: number | string;
+  link: string;
+  linkTarget: string;
+}
+
 // 轮播数据
-const dataList = ref([]);
+const dataList = ref<SlideData[]>([]);
 
 function getData() {
   loading.value = true;
@@ -59,8 +67,8 @@ function getData() {
   )
 }
 
-function parseData(arr) {
-  return arr.map(item => {
+function parseData(arr: any[]): SlideData[] {
+  return arr.map((item: any) => {
     const parsedItem = { 
       image: item.memeUrl,
       id: item.id,

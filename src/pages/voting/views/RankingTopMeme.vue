@@ -15,10 +15,10 @@
 					</div>
 					<div class="meme-info">
 						<div class="meme-ticker">
-							{{ item.symbol || '--'}}
+							{{ item.id ? item.symbol : '--'}}
 						</div>
 						<div class="meme-votenum">
-							<em>{{ item.vote }}</em>
+							<em>{{ item.id ? item.vote : '--'}}</em>
 							<label>Votes</label>
 						</div>
 					</div>
@@ -31,7 +31,7 @@
 import { ref , computed, onMounted } from 'vue';
 import { useRouter } from "vue-router";
 import { client, checkResult } from '@/utils/client';
-import type { MemeDetail } from '@/const/model/meme';
+import type { Meme } from '@/const/model/meme';
 
 const { createReactiveRequest, unmount } = client.bindComponent()
 
@@ -39,24 +39,36 @@ const router = useRouter();
 const loading = ref(false);
 
 // ranking数据
-const dataList = ref([]);
+const dataList = ref<Meme[]>([]);
 
-const displayList = computed<MemeDetail[]>(()=>{
-	const result: MemeDetail[] = [];
+const defaultMeme: Meme = {
+	id: 0,
+  name: '',
+  symbol: '',
+  memeDesc: '',
+  memeUrl: '',
+  chainId: 0, 
+  twitter: '',
+  website: '',
+  telegram: '',
+  vote: 0,
+  creator: '',
+  myVote: 0,
+  heat: 0,
+  sortNo: 0,
+  statusFlag: 0 
+}
+
+const displayList = computed<Meme[]>(()=>{
+	const result: Meme[] = [];
   const list = [...dataList.value];
   
   // 填充3个位置
   for (let i = 0; i < 3; i++) {
     if (list[i]) {
-      result.push(list[i]);
+      result.push(list[i] as Meme);
     } else {
-      result.push({
-      	id: '',
-      	name: '',
-		    symbol: '',
-		    memeUrl: '',
-		    vote: '--',
-      });
+      result.push(defaultMeme);
     }
   }
   

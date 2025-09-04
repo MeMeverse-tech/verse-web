@@ -77,7 +77,7 @@ function handleSearchChange() {
 	emit('filter-change', {...params});
 }
 
-function handleSearchClear(argument) {
+function handleSearchClear() {
 	params.search = '';
 	emit('filter-change', {...params});
 }
