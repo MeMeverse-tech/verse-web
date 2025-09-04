@@ -1,6 +1,6 @@
 <template>
   <div class="meme-detail-box text-white flex-col">
-    <h1 class="text-[20px] font-black leading-[24px]">Vote History</h1>
+    <h1>Vote History</h1>
     <div>
       <div class="grid grid-cols-3 px-3 text-[rgba(255,255,255,0.6)] h-[26px]">
         <span>User</span>

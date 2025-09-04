@@ -1,15 +1,37 @@
 <template>
   <div class="meme-detail-box flex-col">
-    <div class="flex gap-6">
-      <img :src="meme?.memeUrl" alt="" class="rounded-2xl" />
-      <div class="relative flex flex-col gap-6 w-full">
+    <div class="flex gap-6 items-center">
+      <img :src="meme?.memeUrl" alt="" class="rounded-2xl w-[200px] h-[200px]" />
+      <div class="relative flex flex-col gap-[24px] w-full">
         <div class="flex flex-col gap-2">
-          <h1 class="text-[32px] font-black leading-[40px]">{{ meme?.name }}</h1>
-          <h3 class="text-base text-[rgba(255,255,255,0.6)]">{{ meme?.symbol }}</h3>
+          <h1 class="text-[32px] font-black leading-[40px]">{{ meme?.symbol }}</h1>
+          <p class="text-base text-[rgba(255,255,255,0.6)] leading-[20px]">{{ meme?.name }}</p>
         </div>
         <div class="flex justify-between h-[20px]">
           <span class="text-[rgba(255,255,255,0.6)]">Created by</span>
-          <span>{{ truncateInMiddle(meme?.creator ?? '', 5) }}</span>
+          <span>{{ formatAddress(meme?.creator ?? '') }}</span>
+        </div>
+        <div class="flex flex-col gap-3">
+          <div class="flex gap-4 items-center h-[20px]">
+            <div class="w-[44px]">Votes</div>
+            <div class="grow bg-[rgba(253,201,26,0.15)] h-[12px] rounded-full overflow-clip">
+              <div class="bg-[rgba(253,201,26,1)] h-full rounded-full" style="width: 50%" />
+            </div>
+            <div class="text-[rgba(253,201,26,1)] font-black w-[70px] flex justify-end">55.88%</div>
+          </div>
+          <div class="flex gap-4 items-center h-[20px]">
+            <div class="w-[44px] tex">Heat</div>
+            <div
+              class="grow bg-gradient-to-br from-[rgba(252,200,25,0.1)] to-[rgba(255,98,239,0.1)] h-[12px] rounded-full overflow-clip"
+            >
+              <div class="gradient h-full rounded-full" style="width: 15%" />
+            </div>
+            <div
+              class="font-black bg-clip-text gradient text-transparent w-[70px] flex justify-end"
+            >
+              15%
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -24,8 +46,18 @@
 </template>
 <script setup lang="ts">
 import type { MemeDetail } from '@/const/model/meme'
-import { truncateInMiddle } from '@/utils/string'
+import { formatAddress, truncateInMiddle } from '@/utils/string'
 defineProps<{
   meme?: MemeDetail
 }>()
 </script>
+<style scoped>
+@reference "tailwindcss";
+
+.bg-g {
+  @apply bg-gradient-to-br from-[rgba(252,200,25,0.1)] to-[rgba(255,98,239,0.1)];
+}
+.gradient {
+  @apply bg-gradient-to-br from-[rgba(252,200,25,1)] to-[rgba(255,98,239,1)];
+}
+</style>

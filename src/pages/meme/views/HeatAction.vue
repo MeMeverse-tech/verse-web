@@ -15,9 +15,13 @@
       <img src="@/assets/images/hot16-yellow.png" class="w-4 h-4" />
       <span class="text-black text-base font-black">Help CZB's heat !</span>
     </div>
-    <div class="flex justify-center items-center gap-1">
-      <img src="@/assets/images/coin16.png" class="w-4 h-4" />
-      <span class="text-black text-base font-black">1000</span>
+    <div class="flex justify-center items-center gap-2 w-full">
+      <div class="flex items-center border border-[#FDC91A] px-4 rounded-full h-[42px] grow">
+        <input class="border-none outline-none text-[14px]" placeholder="Enter x link" />
+      </div>
+      <div class="flex justify-center items-center h-[42px] rounded-full bg-[#FDC91A] px-[20px]">
+        <span class="text-black">Submit</span>
+      </div>
     </div>
   </div>
 </template>
