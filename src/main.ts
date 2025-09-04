@@ -4,7 +4,9 @@ import App from './App.vue'
 import router from './router'
 import { auth } from './plugins/auth'
 import { autoSwitch } from './plugins/autoSwitch'
+import '@/assets/styles/index.scss' 
 import 'virtual:svg-icons-register';
+
 
 const app = createApp(App)
 

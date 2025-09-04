@@ -173,7 +173,7 @@ class Client {
 
         const runRequest = () => {
           const debounceMs = options?.debounce ?? 2000
-          if (typeof debounceMs === 'number' && debounceMs > 0) {
+          if (typeof debounceMs === 'number' && debounceMs > 0) {            
             clearTimeout(debounceTimer)
             debounceTimer = setTimeout(() => {
               execute()

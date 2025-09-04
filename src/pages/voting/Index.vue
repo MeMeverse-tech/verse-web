@@ -11,74 +11,15 @@
     </div>
     <div class="voting-bd">
       <RankingTopMeme/>
-      <MemeList
-        :dataList="dataList"
-        :loading="loading"
-        :show-filters="true"
-        :show-pagination="true"
-        @refresh="fetchData"
-      >
-      </MemeList>
+      <MemeList/>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { Meme } from '@/const/model/meme'
-import { client } from '@/utils/client'
-import { ref, onMounted, onUnmounted, shallowReactive, watch } from 'vue'
 import SwiperTopMeme from './views/SwiperTopMeme.vue';
 import RankingTopMeme from './views/RankingTopMeme.vue';
 import MemeList from './views/MemeList.vue';
-
-import Dropdown from '@/components/ui/Dropdown.vue'
-
-const sortOptions = [
-  { label: 'Hot', value: 1 },
-  { label: 'Newest', value: 2 },
-]
-
-const params = shallowReactive({
-  search: '',
-  tag: '',
-  // 是否交易 0-否交易 1-交易中
-  tradeFlag: 0,
-  // 排序 1-投票数 2-按创建时间 3-我创建的
-  sortBy: 1,
-  page: 1,
-  limit: 10,
-})
-
-
-const loading = ref(false);
-const dataList = ref([]);
-
-const fetchData = async () => {
-  loading.value = true;
-
-  const res = await client.get<Meme[]>('/meme/list', {
-    params: params,
-    requireToken: false,
-  })
-
-  if (res.code == 200) {
-    dataList.value = res.data?.list;
-  }
-
-  loading.value = false;
-  console.log('Data fetched:', dataList.value);
-}
-
-// 监听排序变化，重新获取数据
-watch([() => params.sortBy, () => params.search], (newValue, oldValue) => {
-  if (newValue !== oldValue) {
-    fetchData()
-  }
-})
-
-onMounted(() => {
-  fetchData()
-})
 </script>
 
 <style scoped lang="scss">

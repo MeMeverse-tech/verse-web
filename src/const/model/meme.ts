@@ -42,3 +42,18 @@ export interface MemeDetail extends Meme {
   readonly tag: string
   readonly subjectStatus: number
 }
+
+export interface FilterOptions {
+  sortBy: number
+  tag?: string
+  tradeFlag?: number
+  search?: string
+}
+
+export interface Pagination {
+  page: number;
+  limit: number;
+}
+
+export interface MemeListParams extends Pagination, FilterOptions {}
+

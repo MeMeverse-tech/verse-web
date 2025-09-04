@@ -36,7 +36,7 @@
 				<template v-slot="{ onVote, isVoting }">
 	        <button class="vote-btn" @click="onVote">
 	        	<svg-icon icon-class="vote-icon"/>
-	        	<span>Vote ({{data.vote}}/{{maxVotes}})</span>
+	        	<span>Vote ({{validVotes}})</span>
 	      	</button>
 	      </template>
 			</MemeVoteButton>
@@ -58,9 +58,12 @@ const router = useRouter();
 
 const props = defineProps<{
   data?: MemeDetail,
-  maxVotes?: number
+  validVotes?: number
 }>()
 
+const emit = defineEmits<{
+  (e: 'did-vote'): void
+}>();
 
 function onHeat() {
 	if (!props.data?.id) {
@@ -69,6 +72,11 @@ function onHeat() {
 	router.push({
 		path: `/meme/detail/${props.data.id}`
 	});
+}
+
+// 投票成功
+function votedSuccess(argument) {
+	emit('did-vote');
 }
 </script>
 <style scoped lang="scss">
