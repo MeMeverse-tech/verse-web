@@ -1,5 +1,5 @@
 <template>
-	<div class="meme-item">
+	<div class="meme-item" v-if="data">
 		<div class="meme-item__hd">
 			<div class="image">
 				<img 
@@ -27,6 +27,32 @@
 	        </div>
         </div>
 			</div>
+			<div class="social" v-if="showMedia">
+        <a
+          class="icon-item"
+          target="_blank"
+          :href="data.twitter"
+          v-if="data.twitter !== ''"
+        >
+          <svg-icon icon-class="meme-twitter" class="icon" />
+        </a>
+        <a
+          class="icon-item"
+          target="_blank"
+          :href="data.telegram"
+          v-if="data.telegram !== ''"
+        >
+          <svg-icon icon-class="meme-telegram" class="icon" />
+        </a>
+        <a
+          class="icon-item"
+          target="_blank"
+          :href="data.website"
+          v-if="data.website !== ''"
+        >
+          <svg-icon icon-class="meme-website" class="icon" />
+        </a>
+      </div>
 		</div>
 		<div v-if="$slots.footer" class="meme-item__ft">
 			<slot name="footer"></slot>
@@ -58,7 +84,8 @@ const router = useRouter();
 
 const props = defineProps<{
   data: Meme,
-  validVotes?: number
+  validVotes?: number,
+  showMedia?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -182,6 +209,17 @@ function votedSuccess() {
 					}
 				}
 			}
+		}
+	}
+	.social {
+		position: absolute;
+		right: 24px;
+		top: 24px;
+		display: flex;
+		gap: 8px;
+		.svg-icon {
+			width: 28px;
+			height: 28px;
 		}
 	}
 }
