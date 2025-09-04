@@ -17,6 +17,11 @@
         <span class="address">{{ address }}</span>
       </template>
     </wallet-address>
+    <connect v-else>
+      <template #default="{ connect }">
+        <button class="connect-btn" @click="connect">Connect</button>
+      </template>
+    </connect>
   </div>
 </template>
 
