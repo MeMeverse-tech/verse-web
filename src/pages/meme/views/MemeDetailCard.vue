@@ -36,12 +36,16 @@
       </div>
     </div>
     <p class="text-[16px] leading-[160%]">{{ meme?.memeDesc }}</p>
-    <div
-      class="flex justify-center items-center gap-1 bg-[#FDC91A] text-[16px] sm:h-[52px] rounded-full text-[#111]"
-    >
-      <svg-icon icon-class="meme-detail-vote" />
-      <span>Vote(2/3)</span>
-    </div>
+    <meme-vote-button>
+      <template #default="{ onVote, isVoting }">
+        <div
+          class="flex justify-center items-center gap-1 bg-[#FDC91A] text-[16px] sm:h-[52px] rounded-full text-[#111]"
+        >
+          <svg-icon icon-class="meme-detail-vote" />
+          <span>Vote(2/3)</span>
+        </div>
+      </template>
+    </meme-vote-button>
   </div>
 </template>
 <script setup lang="ts">

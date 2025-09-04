@@ -20,7 +20,7 @@ const router = createRouter({
           component: () => import('@/pages/meme/Create.vue'),
         },
         {
-          path: 'detail/:id',
+          path: ':id',
           name: 'MemeDetail',
           component: () => import('@/pages/meme/Detail.vue'),
           props: (route) => ({ id: Number(route.params.id) }),

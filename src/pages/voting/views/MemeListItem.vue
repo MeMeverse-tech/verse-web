@@ -22,52 +22,37 @@
             <el-progress class="progress-heat" :percentage="60.33" :stroke-width="8" />
           </div>
         </div>
-			</div>
-			<div class="social" v-if="showMedia">
-        <a
-          class="icon-item"
-          target="_blank"
-          :href="data?.twitter"
-          v-if="data?.twitter !== ''"
-        >
+      </div>
+      <div class="social" v-if="showMedia">
+        <a class="icon-item" target="_blank" :href="data?.twitter" v-if="data?.twitter !== ''">
           <svg-icon icon-class="meme-twitter" class="icon" />
         </a>
-        <a
-          class="icon-item"
-          target="_blank"
-          :href="data?.telegram"
-          v-if="data?.telegram !== ''"
-        >
+        <a class="icon-item" target="_blank" :href="data?.telegram" v-if="data?.telegram !== ''">
           <svg-icon icon-class="meme-telegram" class="icon" />
         </a>
-        <a
-          class="icon-item"
-          target="_blank"
-          :href="data?.website"
-          v-if="data?.website !== ''"
-        >
+        <a class="icon-item" target="_blank" :href="data?.website" v-if="data?.website !== ''">
           <svg-icon icon-class="meme-website" class="icon" />
         </a>
       </div>
-		</div>
-		<div v-if="$slots.footer" class="meme-item__ft">
-			<slot name="footer"></slot>
-		</div>
-		<div v-else class="meme-item__ft">
-			<MemeVoteButton v-if="data?.id" :memeId="data?.id">
-				<template v-slot="{ onVote, isVoting }">
-	        <button class="vote-btn" @click="onVote">
-	        	<svg-icon icon-class="vote-icon"/>
-	        	<span>Vote ({{validVotes}})</span>
-	      	</button>
-	      </template>
-			</MemeVoteButton>
-			<button class="heat-btn" @click="onHeat">
-      	<svg-icon icon-class="heat-icon"/>
-      	<span>Heat up!</span>
-    	</button>
-		</div>
-	</div>
+    </div>
+    <div v-if="$slots.footer" class="meme-item__ft">
+      <slot name="footer"></slot>
+    </div>
+    <div v-else class="meme-item__ft">
+      <MemeVoteButton v-if="data?.id" :memeId="data?.id">
+        <template v-slot="{ onVote, isVoting }">
+          <button class="vote-btn" @click="onVote">
+            <svg-icon icon-class="vote-icon" />
+            <span>Vote ({{ validVotes }})</span>
+          </button>
+        </template>
+      </MemeVoteButton>
+      <button class="heat-btn" @click="onHeat">
+        <svg-icon icon-class="heat-icon" />
+        <span>Heat up!</span>
+      </button>
+    </div>
+  </div>
 </template>
 <script setup lang="ts">
 import { withDefaults } from 'vue'
@@ -80,8 +65,8 @@ import { useRouter } from 'vue-router'
 const router = useRouter()
 
 const props = defineProps<{
-  data: Meme,
-  validVotes?: number,
+  data: Meme
+  validVotes?: number
   showMedia?: boolean
 }>()
 
@@ -94,7 +79,7 @@ function onHeat() {
     return
   }
   router.push({
-    path: `/meme/detail/${props.data?.id}`,
+    path: `/meme/${props.data?.id}`,
   })
 }
 
@@ -146,79 +131,97 @@ function votedSuccess() {
       border: 1px solid rgba(255, 255, 255, 0.1);
       z-index: 1;
     }
-	}
-	.info {
-		flex: 1;
-		.symbol {
-			font-size: 16px;
-			font-weight: 900;
-			line-height: 20px;
-		}
-		.name {
-			margin-top: 2px;
-			color: rgba(255, 255, 255, 0.6);
-		}
-		.creator {
-			display: flex;
-			justify-content: space-between;
-			margin: 12px 0;
-			label {
-				color: rgba(255, 255, 255, 0.6)
-			}
-		}
-		.progress {
-			line-height: 18px;
-			display: flex;
-			gap: 8px;
-			margin-bottom: 6px;
-			label {
-				min-width: 36px;
-			}
-			.el-progress{
-				flex: 1;
-				:deep(.el-progress__text){
-					text-align: right;
-					font-family: 'Inter', sans-serif;
-					font-weight: 900;
-					font-size: 14px;
-					line-height: 18px;
-					min-width: 60px;
-				}
-			}
-			.progress-vote {
-				--el-border-color-lighter: rgba(253, 201, 26, 0.15);
-				--el-color-primary: rgba(253, 201, 26, 1);
-				:deep(.el-progress__text){
-					color: #FDC91A;
-				}
-			}
-			.progress-heat {
-				:deep(.el-progress__text) {
-					background-clip: text;
-  				-webkit-background-clip: text;
-  				color: transparent;
-					background-image: linear-gradient(135deg, #FFC500 0%, #FF52F6 100%),linear-gradient(135deg, color(display-p3 0.988 0.784 0.098) 0%, color(display-p3 1.000 0.384 0.937) 100%);
-				}
-				:deep(.el-progress-bar__outer) {
-					background: linear-gradient(135deg, rgba(255, 197, 0, 0.15) 0%, rgba(255, 82, 246, 0.15) 100%),linear-gradient(135deg, color(display-p3 0.988 0.784 0.098 / 0.15) 0%, color(display-p3 1.000 0.384 0.937 / 0.15) 100%);
-					.el-progress-bar__inner {
-						background: linear-gradient(135deg, #FFC500 0%, #FF52F6 100%),linear-gradient(135deg, color(display-p3 0.988 0.784 0.098) 0%, color(display-p3 1.000 0.384 0.937) 100%);
-					}
-				}
-			}
-		}
-	}
-	.social {
-		position: absolute;
-		right: 24px;
-		top: 24px;
-		display: flex;
-		gap: 8px;
-		.svg-icon {
-			width: 28px;
-			height: 28px;
-		}
-	}
+  }
+  .info {
+    flex: 1;
+    .symbol {
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 20px;
+    }
+    .name {
+      margin-top: 2px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+    .creator {
+      display: flex;
+      justify-content: space-between;
+      margin: 12px 0;
+      label {
+        color: rgba(255, 255, 255, 0.6);
+      }
+    }
+    .progress {
+      line-height: 18px;
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+      label {
+        min-width: 36px;
+      }
+      .el-progress {
+        flex: 1;
+        :deep(.el-progress__text) {
+          text-align: right;
+          font-family: 'Inter', sans-serif;
+          font-weight: 900;
+          font-size: 14px;
+          line-height: 18px;
+          min-width: 60px;
+        }
+      }
+      .progress-vote {
+        --el-border-color-lighter: rgba(253, 201, 26, 0.15);
+        --el-color-primary: rgba(253, 201, 26, 1);
+        :deep(.el-progress__text) {
+          color: #fdc91a;
+        }
+      }
+      .progress-heat {
+        :deep(.el-progress__text) {
+          background-clip: text;
+          -webkit-background-clip: text;
+          color: transparent;
+          background-image:
+            linear-gradient(135deg, #ffc500 0%, #ff52f6 100%),
+            linear-gradient(
+              135deg,
+              color(display-p3 0.988 0.784 0.098) 0%,
+              color(display-p3 1 0.384 0.937) 100%
+            );
+        }
+        :deep(.el-progress-bar__outer) {
+          background:
+            linear-gradient(135deg, rgba(255, 197, 0, 0.15) 0%, rgba(255, 82, 246, 0.15) 100%),
+            linear-gradient(
+              135deg,
+              color(display-p3 0.988 0.784 0.098 / 0.15) 0%,
+              color(display-p3 1 0.384 0.937 / 0.15) 100%
+            );
+          .el-progress-bar__inner {
+            background:
+              linear-gradient(135deg, #ffc500 0%, #ff52f6 100%),
+              linear-gradient(
+                135deg,
+                color(display-p3 0.988 0.784 0.098) 0%,
+                color(display-p3 1 0.384 0.937) 100%
+              );
+          }
+        }
+      }
+    }
+  }
+  .social {
+    position: absolute;
+    right: 24px;
+    top: 24px;
+    display: flex;
+    gap: 8px;
+    .svg-icon {
+      width: 28px;
+      height: 28px;
+    }
+  }
 }
 .meme-item__ft {
   font-family: 'Inter', sans-serif;
