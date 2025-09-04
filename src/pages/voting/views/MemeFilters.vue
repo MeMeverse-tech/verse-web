@@ -44,10 +44,10 @@ interface Props {
 	searchPlaceholder?: string
 }
 
-const sortOptions: SortOption[] = [
+const sortOptions = ref<SortOption[]>([
   { label: 'Hot', value: 1 },
   { label: 'Newest', value: 2 },
-];
+]);
 
 const props = withDefaults(defineProps<Props>(), {
 	defaultFilters: ()=>({}),
