@@ -18,7 +18,7 @@
 		</div>
 		
 		<!-- list data -->
-		<div v-if="loading" class="meme-list__loading">
+		<div v-if="memeStore.loading" class="meme-list__loading">
 			<div class="loading-spinner"></div>
 			<span>Loading....</span>
 		</div>
@@ -98,7 +98,7 @@ const getData = async (params?: Partial<any>): Promise<void> => {
 };
 
 // 分页变更触发方法
-const handlePaginationChange = (params: Partial<PaginationOptions>):void =>{
+const handlePaginationChange = (params: { currentPage: number, pageSize: number}):void =>{
 	console.log('pagination', props);
 	memeStore.updatePagination({
 		page: params.currentPage,

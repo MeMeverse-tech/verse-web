@@ -45,7 +45,8 @@
 </template>
 <script setup lang="ts">
 import { withDefaults } from 'vue'
-import type { MemeDetail } from '@/const/model/meme'
+
+import type { Meme } from '@/const/model/meme'
 import { truncateInMiddle } from '@/utils/string'
 import MemeVoteButton from '@/components/MemeVoteButton.vue'
 import { useRouter } from 'vue-router'
@@ -53,7 +54,7 @@ import { useRouter } from 'vue-router'
 const router = useRouter()
 
 const props = defineProps<{
-  data?: MemeDetail
+  data: Meme
   validVotes?: number
 }>()
 
