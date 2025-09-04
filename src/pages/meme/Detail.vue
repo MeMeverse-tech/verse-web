@@ -4,7 +4,8 @@
       <meme-detail-card :meme="state.data" />
       <vote-history :meme-id="id" />
     </div>
-    <div>
+    <div class="flex flex-col gap-2 sm:w-[554px]">
+      <heat-action :meme-id="id" />
       <heat-history :meme-id="id" />
     </div>
     <!-- <h1>Meme 详情</h1>
@@ -22,6 +23,7 @@
 <script setup lang="ts">
 import VoteHistory from './views/VoteHistory.vue'
 import HeatHistory from './views/HeatHistory.vue'
+import HeatAction from './views/HeatAction.vue'
 import MemeDetailCard from './views/MemeDetailCard.vue'
 
 import { checkResult, client } from '@/utils/client'
