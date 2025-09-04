@@ -16,7 +16,7 @@
       <span class="text-black text-base font-black">Help CZB's heat !</span>
     </div>
     <div class="flex justify-center items-center gap-1">
-      <img src="@/assets/images/coin16.png" class="w-4 h-4" />
+      <!-- <img src="@/assets/images/coin16.png" class="w-4 h-4" /> -->
       <span class="text-black text-base font-black">1000</span>
     </div>
   </div>
