@@ -1,3 +1,6 @@
+<script setup lang="ts">
+const onSubmit = () => {}
+</script>
 <template>
   <div class="meme-detail-box flex-col relative">
     <img
