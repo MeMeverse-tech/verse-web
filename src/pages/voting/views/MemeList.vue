@@ -32,6 +32,7 @@
 				:data="item"
 				:index="index"
 				:valid-votes="validVotes"
+				:show-media="false"
 				@did-vote="handleVoteSuccess"
 			>
 			</MemeListItem>
