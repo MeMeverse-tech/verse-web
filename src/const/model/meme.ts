@@ -41,6 +41,7 @@ export interface MemeDetail extends Meme {
   readonly tokenStatus: number
   readonly tag: string
   readonly subjectStatus: number
+  readonly heatUrl: string
 }
 
 export interface FilterOptions {
@@ -51,9 +52,8 @@ export interface FilterOptions {
 }
 
 export interface Pagination {
-  page: number;
-  limit: number;
+  page: number
+  limit: number
 }
 
 export interface MemeListParams extends Pagination, FilterOptions {}
-

@@ -1,5 +1,43 @@
 <script setup lang="ts">
-const onSubmit = () => {}
+import { checkResult, client } from '@/utils/client'
+import { showLoginIfNeed } from '@/utils/common'
+import { isEmpty } from '@/utils/string'
+import { ElMessage } from 'element-plus'
+import { computed, ref, shallowReactive } from 'vue'
+
+const props = defineProps({
+  memeId: {
+    type: Number,
+    default: 0,
+  },
+})
+
+const heatUrl = defineModel('heatUrl', { default: '' })
+
+const loading = ref(false)
+const isHeated = computed(() => {
+  return !isEmpty(heatUrl.value)
+})
+
+const state = shallowReactive({
+  memeId: props.memeId,
+  url: heatUrl.value,
+})
+
+const onSubmit = async () => {
+  if (!showLoginIfNeed()) {
+    loading.value = true
+    const result = await client.post('/meme/twitter/url', {
+      ...state,
+    })
+    if (checkResult(result)) {
+      ElMessage.success('Heat success!')
+    } else {
+      ElMessage.error(result.message)
+    }
+    loading.value = false
+  }
+}
 </script>
 <template>
   <div class="meme-detail-box flex-col relative">
@@ -19,11 +57,34 @@ const onSubmit = () => {}
       <span class="text-black text-base font-black">Help CZB's heat !</span>
     </div>
     <div class="flex justify-center items-center gap-2 w-full">
-      <div class="flex items-center border border-[#FDC91A] px-4 rounded-full h-[42px] grow">
-        <input class="border-none outline-none text-[14px]" placeholder="Enter x link" />
+      <div
+        class="flex items-center border px-4 rounded-full h-[42px] grow"
+        :class="{
+          'border-[#FDC91A]': !isHeated,
+          'bg-[rgba(255,255,255,0.06)] border-[rgba(255,255,255,0.1)]': isHeated,
+        }"
+      >
+        <input
+          class="border-none outline-none text-[14px] w-full"
+          :class="{
+            'text-[rgba(255,255,255,0.6)]': isHeated,
+          }"
+          v-model="heatUrl"
+          placeholder="Enter heat link"
+          :disabled="isHeated"
+        />
       </div>
-      <div class="flex justify-center items-center h-[42px] rounded-full bg-[#FDC91A] px-[20px]">
-        <span class="text-black">Submit</span>
+      <div
+        style="--el-color-primary: #fdc91a"
+        v-loading="loading"
+        class="flex justify-center items-center text-[14px] h-[42px] rounded-full px-[20px] overflow-clip"
+        :class="{
+          'cursor-not-allowed bg-[rgba(255,255,255,0.06)] text-[rgba(255,255,255,0.2)]': isHeated,
+          'bg-[#FDC91A] text-black cursor-pointer transition hover:ring': !isHeated,
+        }"
+        @click="!isHeated ? onSubmit() : null"
+      >
+        <span>Submit</span>
       </div>
     </div>
   </div>

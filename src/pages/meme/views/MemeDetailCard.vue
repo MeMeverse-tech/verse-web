@@ -4,7 +4,33 @@
       <img :src="meme?.memeUrl" alt="" class="rounded-2xl w-[200px] h-[200px]" />
       <div class="relative flex flex-col gap-[24px] w-full">
         <div class="flex flex-col gap-2">
-          <h1 class="text-[32px] font-black leading-[40px]">{{ meme?.symbol }}</h1>
+          <div class="flex justify-between">
+            <h1 class="text-[32px] font-black leading-[40px]">{{ meme?.symbol }}</h1>
+            <div class="flex gap-2">
+              <div
+                v-if="!isEmpty(meme?.twitter)"
+                class="w-[28px] h-[28px]"
+                @click="openUrl(meme?.twitter)"
+              >
+                <svg-icon icon-class="twitter-r" style="width: 100%; height: 100%" />
+              </div>
+              <div
+                v-if="!isEmpty(meme?.telegram)"
+                class="w-[28px] h-[28px]"
+                @click="openUrl(meme?.telegram)"
+              >
+                <svg-icon icon-class="telegram-r" style="width: 100%; height: 100%" />
+              </div>
+              <div
+                v-if="!isEmpty(meme?.website)"
+                class="w-[28px] h-[28px]"
+                @click="openUrl(meme?.website)"
+              >
+                <svg-icon icon-class="website-r" style="width: 100%; height: 100%" />
+              </div>
+            </div>
+          </div>
+
           <p class="text-base text-[rgba(255,255,255,0.6)] leading-[20px]">{{ meme?.name }}</p>
         </div>
         <div class="flex justify-between h-[20px]">
@@ -50,10 +76,15 @@
 </template>
 <script setup lang="ts">
 import type { MemeDetail } from '@/const/model/meme'
-import { formatAddress, truncateInMiddle } from '@/utils/string'
+import { formatAddress, isEmpty, truncateInMiddle } from '@/utils/string'
+import { open } from 'fs'
 defineProps<{
   meme?: MemeDetail
 }>()
+
+const openUrl = (url?: string) => {
+  window.open(url, '_blank')
+}
 </script>
 <style scoped>
 @reference "tailwindcss";

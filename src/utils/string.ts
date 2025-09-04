@@ -131,3 +131,12 @@ export const truncateInMiddle = (str: string, endsLength: number): string => {
 export function formatTime(timestamp: number, format = 'YYYY-MM-DD HH:mm:ss'): string {
   return dayjs(timestamp).format(format)
 }
+
+/**
+ * Checks if a string is null, undefined, or empty.
+ * @param str - The string to check.
+ * @returns True if the string is empty, otherwise false.
+ */
+export function isEmpty(str: string | null | undefined): boolean {
+  return str === null || str === undefined || str === ''
+}

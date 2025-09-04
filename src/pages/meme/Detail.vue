@@ -6,18 +6,9 @@
       <vote-history :meme-id="id" class="flex-1" />
     </div>
     <div class="flex flex-col gap-2 sm:w-[554px]">
-      <heat-action :meme-id="id" />
+      <heat-action :meme-id="id" :heat-url="state.data?.heatUrl" />
       <heat-history :meme-id="id" />
     </div>
-    <!-- <h1>Meme 详情</h1>
-    <p v-if="id">Meme ID: {{ id }}</p>
-    <div v-if="state.loading" :loading="state.loading">Loading</div>
-    <div v-else>
-      <meme-detail-card :meme="state.data" />
-    </div>
-
-    <vote-history :meme-id="id" />
-    <heat-history :meme-id="id" /> -->
   </div>
 </template>
 

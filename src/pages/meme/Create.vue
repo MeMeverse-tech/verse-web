@@ -124,7 +124,9 @@
 
           <el-form-item>
             <div
-              class="flex justify-center items-center w-full h-[52px] bg-[#FDC91A] rounded-full text-black text-base cursor-pointer"
+              style="--el-color-primary: #fdc91a"
+              v-loading="loading"
+              class="flex justify-center items-center w-full h-[52px] bg-[#FDC91A] rounded-full text-black text-base cursor-pointer overflow-clip"
               @click="submitForm"
             >
               Create
@@ -145,16 +147,22 @@ import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { checkResult, client } from '@/utils/client'
 import { showLoginIfNeed } from '@/utils/common'
 import ProjectImageGen from './views/ProjectImageGen.vue'
-
+import { useRouter } from 'vue-router'
+const router = useRouter()
 const projectFormRef = ref<FormInstance>()
+const loading = ref(false)
 const form = shallowReactive({
-  memeUrl: '',
-  name: '',
+  memeUrl:
+    'https://img.novaseeds.xyz/nova/img/YTQ4Mjk1MTUtZjg4Zi00Zjg2LThlMjgtZmQwZWYwYWM3Mzg5.jpeg',
+  name: 'Reka Panda',
   symbol: 'TTC',
-  memeDesc: '',
+  memeDesc:
+    'Progress is used to show the progress of current operation, and inform the user the current status.',
   chainId: 96,
-  twitter: '',
-  website: '',
+  twitter:
+    'https://www.figma.com/design/iQ5GWGaoR71H1e8zJj7KRq/MemeVerse-Web-1-%E5%89%8D%E7%AB%AF%E6%8F%90%E4%BA%A4?node-id=231-1826&t=1RY8NpVBdvuNdL4P-0',
+  website:
+    'https://www.figma.com/design/iQ5GWGaoR71H1e8zJj7KRq/MemeVerse-Web-1-%E5%89%8D%E7%AB%AF%E6%8F%90%E4%BA%A4?node-id=231-1826&t=1RY8NpVBdvuNdL4P-0',
   telegram: '',
 })
 
@@ -171,12 +179,20 @@ const submitForm = async () => {
     if (!projectFormRef.value) return
     try {
       await projectFormRef.value.validate()
+      loading.value = true
       const res = await client.post<number>('/meme/create', form)
+      loading.value = false
       if (checkResult(res)) {
         ElMessage.success('Create success!')
+        setTimeout(() => {
+          router.push('/meme/' + res.data)
+        }, 1000)
       } else {
+        ElMessage.error(res.message)
       }
-    } catch (error) {}
+    } catch (error) {
+      loading.value = false
+    }
   }
 }
 
@@ -187,6 +203,10 @@ const onAiImage = (url: string) => {
 
 <style scoped>
 @reference "tailwindcss";
+
+:root {
+  --el-color-primary: green;
+}
 .visual-bg {
   background: transparent url('@/assets/images/meme-create-visual.png') top center/contain no-repeat;
 }
