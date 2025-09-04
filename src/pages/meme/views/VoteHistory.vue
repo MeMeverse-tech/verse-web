@@ -52,6 +52,7 @@ onMounted(async () => {
   const result = await request<PageResponse<Item>>({
     url: `/meme/vote/history`,
     params,
+    requireToken: false,
   })
   console.log(result.data.list)
   if (checkResult(result)) {
