@@ -152,17 +152,13 @@ const router = useRouter()
 const projectFormRef = ref<FormInstance>()
 const loading = ref(false)
 const form = shallowReactive({
-  memeUrl:
-    'https://img.novaseeds.xyz/nova/img/YTQ4Mjk1MTUtZjg4Zi00Zjg2LThlMjgtZmQwZWYwYWM3Mzg5.jpeg',
-  name: 'Reka Panda',
-  symbol: 'TTC',
-  memeDesc:
-    'Progress is used to show the progress of current operation, and inform the user the current status.',
+  memeUrl: '',
+  name: '',
+  symbol: '',
+  memeDesc: '',
   chainId: 96,
-  twitter:
-    'https://www.figma.com/design/iQ5GWGaoR71H1e8zJj7KRq/MemeVerse-Web-1-%E5%89%8D%E7%AB%AF%E6%8F%90%E4%BA%A4?node-id=231-1826&t=1RY8NpVBdvuNdL4P-0',
-  website:
-    'https://www.figma.com/design/iQ5GWGaoR71H1e8zJj7KRq/MemeVerse-Web-1-%E5%89%8D%E7%AB%AF%E6%8F%90%E4%BA%A4?node-id=231-1826&t=1RY8NpVBdvuNdL4P-0',
+  twitter: '',
+  website: '',
   telegram: '',
 })
 
