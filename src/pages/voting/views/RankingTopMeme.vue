@@ -5,20 +5,20 @@
 			<p>Will receive a reward of 1000000 gem</p>
 			<ul class="meme-list">
 				<li 
-					v-for="item, index in dataList"
+					v-for="item, index in displayList"
 					:key="item.id"
 					class="meme-item"
 					:data-rank="index + 1"
 				>
 					<div class="meme-image">
-						<img :src="item.image" :alt="item.name"/>
+						<img v-if="item.memeUrl" :src="item.memeUrl" :alt="item.name"/>
 					</div>
 					<div class="meme-info">
 						<div class="meme-ticker">
-							{{ item.ticker }}
+							{{ item.symbol || '--'}}
 						</div>
 						<div class="meme-votenum">
-							<em>{{ item.voteNum }}</em>
+							<em>{{ item.vote }}</em>
 							<label>Votes</label>
 						</div>
 					</div>
@@ -28,50 +28,66 @@
 	</div>
 </template>
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref , computed, onMounted } from 'vue';
 import { useRouter } from "vue-router";
+import { client, checkResult } from '@/utils/client';
+import type { MemeDetail } from '@/const/model/meme';
+
+const { createReactiveRequest, unmount } = client.bindComponent()
 
 const router = useRouter();
-// 轮播数据
-const dataList = ref([
-  {
-  	id: 1,
-  	image: "https://t-img.5559333.xyz/project/1740441600/5716b1bd302c45279b7c84de1ec63153.jpg",
-  	name: "Nikye",
-  	projectDesc: "this is a good night",
-  	ticker: "CoresCoin",
-  	voteNum: 28711,
-  	createAddress: "0x946b570a734744b1baa8a745d8c6f8cfda676c8e",
-  	orderNo: 1,
-  	statusFlag: 1
-  },
-  {
-  	id: 2,
-  	image: "https://t-img.5559333.xyz/project/1740441600/5716b1bd302c45279b7c84de1ec63153.jpg",
-  	name: "Nikye",
-  	projectDesc: "this is a good night",
-  	ticker: "CoresCoin",
-  	voteNum: 847,
-  	createAddress: "0x946b570a734744b1baa8a745d8c6f8cfda676c8e",
-  	orderNo: 2,
-  	statusFlag: 1
-  },
-  {
-  	id: 3,
-  	image: "https://t-img.5559333.xyz/project/1740441600/5716b1bd302c45279b7c84de1ec63153.jpg",
-  	name: "Nikye",
-  	projectDesc: "this is a good night",
-  	ticker: "CoresCoin",
-  	voteNum: 767,
-  	createAddress: "0x946b570a734744b1baa8a745d8c6f8cfda676c8e",
-  	orderNo: 3,
-  	statusFlag: 1
+const loading = ref(false);
+
+// ranking数据
+const dataList = ref([]);
+
+const displayList = computed<MemeDetail[]>(()=>{
+	const result: MemeDetail[] = [];
+  const list = [...dataList.value];
+  
+  // 填充3个位置
+  for (let i = 0; i < 3; i++) {
+    if (list[i]) {
+      result.push(list[i]);
+    } else {
+      result.push({
+      	id: '',
+      	name: '',
+		    symbol: '',
+		    memeUrl: '',
+		    vote: '--',
+      });
+    }
   }
-]);
+  
+  return result;
+});
+
+function getData() {
+	loading.value = true;
+	
+	createReactiveRequest(
+    {
+      url: '/meme/weekly/top',
+      method: 'GET',
+      requireToken: false,
+    },
+    (response) => {
+    	if (checkResult(response)) {
+			  dataList.value = response.data;
+			}
+			loading.value = false;
+    }
+  )
+}
 
 function handleClick() {
 	router.push('/ranking');
 }
+
+onMounted(()=>{
+	getData();
+});
 </script>
 <style scoped lang="scss">
 .ranking-section {

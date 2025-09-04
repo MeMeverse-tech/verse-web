@@ -30,7 +30,7 @@
           :key="index"
         >
           <div class="slide-content">
-            <a v-if="slide.link" :href="slide.link">
+            <a v-if="slide.link" :href="slide.link" :target="slide.linkTarget || '_self'">
               <img 
                 :src="slide.image"
                 :alt="slide.title || `Slide ${index + 1}`" 

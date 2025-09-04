@@ -1,8 +1,8 @@
 import { defineStore } from "pinia";
 import { ref, computed, watch, reactive } from 'vue';
-import { client } from '@/utils/client';
+import { client, checkResult } from '@/utils/client';
 import type { MemeDetail, FilterOptions, Pagination , MemeListParams} from '@/const/model/meme';
-const { createReactiveRequest, request, checkResult, unmount } = client.bindComponent()
+const { createReactiveRequest, request, unmount } = client.bindComponent()
 
 export const useMemeStore = defineStore("memeList", () => {
 	const dataList = ref<MemeDetail[]>([]);
@@ -44,7 +44,14 @@ export const useMemeStore = defineStore("memeList", () => {
 			...oldParams,
 			...newParams
     };
-
+    // const res = await client.get<number>('/meme/list', {
+    // 	params: queryParams
+    // });
+    // if (checkResult(res)) {
+    //   dataList.value = res.data?.list;
+    //   total.value = res.data?.total;
+    // }
+    // loading.value = false;
 		createReactiveRequest(
 	    {
 	      url: '/meme/list',
@@ -53,7 +60,7 @@ export const useMemeStore = defineStore("memeList", () => {
 	      requireToken: false,
 	    },
 	    (response) => {
-	    	if (response.code == 200) {
+	    	if (checkResult(response)) {
 				  dataList.value = response.data?.list;
 				  total.value = response.data?.total;
 				}

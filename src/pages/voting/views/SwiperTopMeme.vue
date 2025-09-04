@@ -24,21 +24,56 @@
       :pagination="false"
       :loop="true"
       :spaceBetween="0"
-      :slides="bannerList"
+      :slides="dataList"
     >      
     </Swiper>
   </div>
 </template>
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref , computed, onMounted } from 'vue';
+import { useRouter } from "vue-router";
+import { client, checkResult } from '@/utils/client';
+
+const { createReactiveRequest, unmount } = client.bindComponent()
+
+const router = useRouter();
+const loading = ref(false);
 // 轮播数据
-const bannerList = ref([
-  { image: 'https://image.coresky.com/project/1743465600/5a64d4072cbf4c02bdab145db3604d9f.jpg', title: '轮播图1'},
-  { image: 'https://image.coresky.com/project/1741824000/f909092fae964d3fab5f38a2dcaa05ed.png', title: '轮播图2'},
-  { image: 'https://image.coresky.com/project/1742342400/b5456f7eb0c24c7d80ac6c7ae60b329c.jpeg', title: '轮播图3'},
-  { image: 'https://image.coresky.com/project/1742342400/b5456f7eb0c24c7d80ac6c7ae60b329c.jpeg', title: '轮播图4'},
-  { image: 'https://image.coresky.com/project/1743033600/374010ef878046cbbd140ddc063afbf0.jpg', title: '轮播图2'},
-]);
+const dataList = ref([]);
+
+function getData() {
+  loading.value = true;
+  
+  createReactiveRequest(
+    {
+      url: '/meme/top10',
+      method: 'GET',
+      requireToken: false,
+    },
+    (response) => {
+      if (checkResult(response)) {
+        dataList.value = parseData(response.data);
+      }
+      loading.value = false;
+    }
+  )
+}
+
+function parseData(arr) {
+  return arr.map(item => {
+    const parsedItem = { 
+      image: item.memeUrl,
+      id: item.id,
+      link: router.resolve(`/meme/detail/${item.id}`).href,
+      linkTarget: '_self'
+    };
+    return parsedItem;
+  });
+}
+
+onMounted(()=>{
+  getData();
+});
 
 </script>
 <style scoped lang="scss">
