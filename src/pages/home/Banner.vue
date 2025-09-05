@@ -14,7 +14,6 @@
       :loop="true"
       :spaceBetween="10"
       :slidesPerView="1"
-      @slide-change="handleSlideChange"
       :slides="dataList"
     >      
     </Swiper>
@@ -37,11 +36,6 @@ interface SlideData {
   link: string
   linkTarget: string
 }
-
-// 监听轮播切换
-const handleSlideChange = (index: number) => {
-  console.log('当前轮播索引：', index);
-};
 
 function getData() {
   loading.value = true;

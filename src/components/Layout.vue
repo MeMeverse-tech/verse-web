@@ -1,5 +1,5 @@
 <template>
-  <div class="app-container">
+  <div class="app-container" :data-page="currentPage">
     <header class="header">
       <!-- 头部内容 -->
       <slot name="header"></slot>
@@ -17,13 +17,36 @@
   </div>
 </template>
 
-<style scoped>
+<script setup lang="ts">
+import { useRoute } from 'vue-router';
+import { computed } from 'vue';
+
+const route = useRoute();
+const currentPage = computed(() => {
+  return route?.name?.toLocaleLowerCase() || 'page';
+});
+
+</script>
+
+<style scoped lang="scss">
 .app-container {
   display: flex;
   background: #111111;
   flex-direction: column;
   justify-content: space-between;
   min-height: 100vh;
+  &[data-page="home"] {
+    background-image: url('@/assets/images/home-stars.png');
+    background-repeat: no-repeat;
+    background-size: 2000px 800px;
+    background-position: center top;
+  }
+  &[data-page="voting"] {
+    background-image: url('@/assets/images/voting-deck-top.png');
+    background-repeat: no-repeat;
+    background-size: 1338px 150px;
+    background-position: center top;
+  }
 }
 
 .header {

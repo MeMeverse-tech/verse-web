@@ -65,7 +65,6 @@ import MemeListItem from './MemeListItem.vue';
 import MemeFilters from './MemeFilters.vue';
 import MemeVoteButton from '@/components/MemeVoteButton.vue';
 import { useSessionStore } from '@/stores/session'
-import WalletAddress from './WalletAddress.vue'
 import type { MemeDetail, FilterOptions, Pagination as  PaginationOptions} from '@/const/model/meme';
 import { useUserStore } from '@/stores/user'
 
