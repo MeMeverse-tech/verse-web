@@ -17,9 +17,7 @@ export const useUserStore = defineStore('user', () => {
   const reload = async () => {
     if (useSessionStore().isLogin) {
       const result = await client.get<VoteInfo>('/meme/vote/num')
-      console.log(result.data)
       voteInfo.value = result.data
-      console.log('voteInfo', result.data)
     }
   }
   return { reload, voteInfo }

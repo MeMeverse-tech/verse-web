@@ -43,7 +43,7 @@
         <template v-slot="{ onVote, isVoting }">
           <button class="vote-btn" @click="onVote">
             <svg-icon icon-class="vote-icon" />
-            <span>Vote ({{ validVotes }})</span>
+            <span>Vote ({{ voteInfo.left }})</span>
           </button>
         </template>
       </MemeVoteButton>
@@ -55,14 +55,14 @@
   </div>
 </template>
 <script setup lang="ts">
-import { withDefaults } from 'vue'
-
 import type { Meme } from '@/const/model/meme'
 import { truncateInMiddle } from '@/utils/string'
 import MemeVoteButton from '@/components/MemeVoteButton.vue'
 import { useRouter } from 'vue-router'
+import { useUserStore } from '@/stores/user'
 
 const router = useRouter()
+const { voteInfo } = useUserStore()
 
 const props = defineProps<{
   data: Meme

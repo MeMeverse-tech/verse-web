@@ -33,6 +33,11 @@ const router = createRouter({
       component: () => import('@/pages/voting/Index.vue'),
     },
     {
+      path: '/ranking',
+      name: 'Ranking',
+      component: () => import('@/pages/ranking/Index.vue'),
+    },
+    {
       path: '/launch',
       name: 'Launch',
       component: () => import('@/pages/launch/Index.vue'),

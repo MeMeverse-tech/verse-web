@@ -62,14 +62,16 @@
       </div>
     </div>
     <p class="text-[16px] leading-[160%]">{{ meme?.memeDesc }}</p>
-    <meme-vote-button v-if="isLogin">
+    <meme-vote-button>
       <template #default="{ onVote, isVoting }">
         <div
           class="flex cursor-pointer justify-center items-center gap-1 bg-[#FDC91A] text-[16px] sm:h-[52px] rounded-full text-[#111]"
           @click="onVote"
         >
           <svg-icon icon-class="meme-detail-vote" />
-          <span>Vote({{ voteInfo.left }}/{{ voteInfo.total }})</span>
+          <div>
+            Vote <span v-if="isLogin">({{ voteInfo.left }}/{{ voteInfo.total }})</span>
+          </div>
         </div>
       </template>
     </meme-vote-button>
