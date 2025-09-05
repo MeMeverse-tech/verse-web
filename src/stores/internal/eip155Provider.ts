@@ -19,6 +19,7 @@ export class Eip155Provider implements ProviderType {
 
   async callContract<T>(params: ContractParams): Promise<Result<T>> {
     const code = await this.provider.getCode(params.address)
+    console.log('aaa')
     if (code !== '0x' && code.length > 2) {
       const signer = await this.provider.getSigner()
       const contract = new Contract(params.address, params.abi, signer)
