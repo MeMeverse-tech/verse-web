@@ -33,6 +33,8 @@ import MemeList from './views/MemeList.vue';
   align-items: center;
   justify-content: space-between;
   padding: 0 33px;
+  background: url('@/assets/images/voting-deck-bottom.png') no-repeat center 247px;
+  background-size: 1338px 112px;
   h2 {
     width: 392px;
     height: 143px;

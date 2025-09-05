@@ -9,11 +9,18 @@
 	      }"
 				@filter-change="handleFilterChange"
 			/>
-			<div class="meme-list__uservotes">
+			<div class="meme-list__uservotes" v-if="current?.user">
 				<svg-icon class="icon-vote" icon-class="vote-ticket"/>
 				<label>Remaining Votes:</label>
-				<em>33</em>
-				<svg-icon class="icon-question" icon-class="question"/>
+				<em>{{ voteInfo.left }}</em>
+				<el-tooltip placement="bottom" effect="dark">
+	        <template #content>
+	          <div class="w-[280px] text-[14px]">
+	            Remaining Votes message message message....
+	          </div>
+	        </template>
+	        <svg-icon class="icon-question" icon-class="question"/>
+	      </el-tooltip>
 			</div>
 		</div>
 		
@@ -31,7 +38,6 @@
 				:key="item.id"
 				:data="item"
 				:index="index"
-				:valid-votes="validVotes"
 				:show-media="false"
 				@did-vote="handleVoteSuccess"
 			>
@@ -52,12 +58,21 @@
 	</div>
 </template>
 <script setup lang="ts">
+import { storeToRefs } from 'pinia'
 import { ref, computed, watch, onMounted } from 'vue';
 import { useMemeStore } from './meme.ts';
 import MemeListItem from './MemeListItem.vue';
 import MemeFilters from './MemeFilters.vue';
 import MemeVoteButton from '@/components/MemeVoteButton.vue';
+import { useSessionStore } from '@/stores/session'
+import WalletAddress from './WalletAddress.vue'
 import type { MemeDetail, FilterOptions, Pagination as  PaginationOptions} from '@/const/model/meme';
+import { useUserStore } from '@/stores/user'
+
+const loginStore = useSessionStore()
+const { current } = storeToRefs(loginStore)
+
+const { voteInfo } = useUserStore()
 
 const memeStore = useMemeStore();
 
@@ -66,7 +81,6 @@ interface ListProps {
   showPagination?: boolean;
   pageSize?: number;
   currentPage?: number;
-  validVotes?: number;
   sortBy?:number,
   search?: string
 }
@@ -76,7 +90,6 @@ const props = withDefaults(defineProps<ListProps>(), {
   showPagination: true,
   pageSize: 12,
   currentPage: 1,
-  validVotes: 0,
   sortBy: 1,
   search: '',
 })
@@ -100,7 +113,8 @@ const getData = async (params?: Partial<any>): Promise<void> => {
 
 // 分页变更触发方法
 const handlePaginationChange = (params: { currentPage: number, pageSize: number}):void =>{
-	console.log('pagination', props);
+	if (params.currentPage == memeStore.currentPage) return;
+
 	memeStore.updatePagination({
 		page: params.currentPage,
 		limit: params.pageSize
@@ -147,10 +161,10 @@ onMounted(()=>{
 		color: rgba(253, 201, 26, 1);
 		font-weight: 900;
 		font-style: normal;
-		padding: 0 3px;
+		padding: 0 2px;
 	}
 	.icon-question {
-		margin-left: 5px;
+		margin-left: 4px;
 	}
 }
 	

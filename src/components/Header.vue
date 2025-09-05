@@ -78,9 +78,8 @@ const { current } = storeToRefs(loginStore)
 }
 
 .address {
-  font-family: Inter;
+  font-family: 'Inter', sans-serif;
   font-weight: 400;
-  font-style: Regular;
   font-size: 14px;
   line-height: 18px;
   letter-spacing: 0px;

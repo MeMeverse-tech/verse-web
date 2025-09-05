@@ -8,7 +8,7 @@
 			@command="handleSortChange"
 		>
       <template #option="{ option }">
-        <span class="text-amber-300">{{ option.label }}</span>
+        <span class="text-[14px]">{{ option.label }}</span>
       </template>
     </Dropdown>
     <div class="meme-filters__search">
