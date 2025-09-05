@@ -124,7 +124,6 @@
 
           <el-form-item>
             <div
-              style="--el-color-primary: #fdc91a"
               v-loading="loading"
               class="flex justify-center items-center w-full h-[52px] bg-[#FDC91A] rounded-full text-black text-base cursor-pointer overflow-clip"
               @click="submitForm"
@@ -200,9 +199,6 @@ const onAiImage = (url: string) => {
 <style scoped>
 @reference "tailwindcss";
 
-:root {
-  --el-color-primary: green;
-}
 .visual-bg {
   background: transparent url('@/assets/images/meme-create-visual.png') top center/contain no-repeat;
 }

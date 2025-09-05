@@ -172,7 +172,6 @@ function votedSuccess() {
       }
       .progress-vote {
         --el-border-color-lighter: rgba(253, 201, 26, 0.15);
-        --el-color-primary: rgba(253, 201, 26, 1);
         :deep(.el-progress__text) {
           color: #fdc91a;
         }

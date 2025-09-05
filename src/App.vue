@@ -3,7 +3,7 @@ import { client } from './utils/client'
 </script>
 
 <template>
-  <Layout>
+  <Layout style="--el-color-primary: #fdc91a">
     <template #header>
       <Header />
     </template>
@@ -11,7 +11,7 @@ import { client } from './utils/client'
     <router-view />
 
     <template #footer>
-    	<Footer />
+      <Footer />
     </template>
   </Layout>
 </template>

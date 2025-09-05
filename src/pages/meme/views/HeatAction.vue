@@ -75,7 +75,6 @@ const onSubmit = async () => {
         />
       </div>
       <div
-        style="--el-color-primary: #fdc91a"
         v-loading="loading"
         class="flex justify-center items-center text-[14px] h-[42px] rounded-full px-[20px] overflow-clip"
         :class="{

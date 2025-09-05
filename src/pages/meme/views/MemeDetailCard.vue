@@ -65,7 +65,8 @@
     <meme-vote-button>
       <template #default="{ onVote, isVoting }">
         <div
-          class="flex cursor-pointer justify-center items-center gap-1 bg-[#FDC91A] text-[16px] sm:h-[52px] rounded-full text-[#111]"
+          v-loading="isVoting"
+          class="flex cursor-pointer justify-center items-center gap-1 bg-[#FDC91A] text-[16px] sm:h-[52px] rounded-full text-[#111] overflow-clip"
           @click="onVote"
         >
           <svg-icon icon-class="meme-detail-vote" />
