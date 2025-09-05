@@ -1,14 +1,14 @@
 <template>
   <div class="banner-section" v-if="dataList.length > 0">
     <Swiper
-    	containerClass="swiper-banner"
+      containerClass="swiper-banner"
       :height="203"
       :autoplay-options="{ delay: 5000 }"
       :navigation="false"
-      :pagination-options="{ 
-      	slot: false, 
-      	el: '.swiper-ct-pagination', 
-      	clickable: true
+      :pagination-options="{
+        slot: false,
+        el: '.swiper-ct-pagination',
+        clickable: true,
       }"
       :pagination="true"
       :loop="true"
@@ -28,7 +28,7 @@ import { client, checkResult } from '@/utils/client';
 const { createReactiveRequest } = client.bindComponent()
 
 // 轮播数据
-const dataList = ref([]);
+const dataList = ref<SlideData[]>([])
 const loading = ref(false);
 
 interface SlideData {
@@ -77,27 +77,30 @@ function parseData(arr: any[]): SlideData[] {
 onMounted(()=>{
   getData();
 });
+
 </script>
 
 <style scoped lang="scss">
-.banner-section{
-	width: 1216px;
+.banner-section {
+  width: 1216px;
+  padding-bottom: 24px;
 }
-.swiper-banner :deep(.swiper){
-	border-radius: 32px;
-  .swiper-slide {
+.swiper-banner {
+  border-radius: 32px;
+  height: 203px;
+  border: double 1px transparent;
+  background-image: linear-gradient(#000000, #000000), linear-gradient(45deg, #fcc819, #ff62ef);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  :deep(.swiper) {
+    border: 4px solid #000;
     border-radius: 32px;
-    border: double 1px transparent;
-    background-image: linear-gradient(#000000, #000000), linear-gradient(45deg, #FCC819, #FF62EF);
-    background-origin: border-box;
-    background-clip: padding-box, border-box;
-    padding: 4px;
-  }
-  .slide-content {
-    height: 203px;
-  }
-  .slide-image {
-    border-radius: 32px;
+    .slide-content {
+      height: 193px;
+    }
+    .slide-image {
+      border-radius: 32px;
+    }
   }
 }
 </style>

@@ -45,7 +45,9 @@
 
 .footer {
   display: flex;
+  justify-content: center;
   margin: 32px auto 0;
-  width: 1216px;
+  background: rgba(255, 255, 255, 0.04);
+  width: 100%;
 }
 </style>

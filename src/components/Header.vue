@@ -19,7 +19,7 @@
     </wallet-address>
     <connect v-else>
       <template #default="{ connect }">
-        <button class="connect-btn" @click="connect">Connect</button>
+        <button class="connect-btn" @click="connect">Connect Wallet</button>
       </template>
     </connect>
   </div>
@@ -85,5 +85,15 @@ const { current } = storeToRefs(loginStore)
   line-height: 18px;
   letter-spacing: 0px;
   color: #fff;
+}
+.connect-btn {
+  background-color: rgba(255, 255, 255, 0.08);
+  height: 38px;
+  padding: 0 24px;
+  border-radius: 200px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  cursor: pointer;
 }
 </style>

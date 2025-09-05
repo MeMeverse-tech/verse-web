@@ -26,7 +26,7 @@
 </template>
 <style scoped lang="scss">
 .footer-wrap {
-	flex: 1;
+	width: 1216px;
 	display: flex;
 	flex-direction: column;
 	padding-top: 56px;
@@ -45,6 +45,8 @@
 .footer-main {
 	display: flex;
 	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 24px;
 	color: #fff;
 }
 .footer-nav {

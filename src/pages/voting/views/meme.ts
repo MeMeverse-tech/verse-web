@@ -44,14 +44,7 @@ export const useMemeStore = defineStore("memeList", () => {
 			...oldParams,
 			...newParams
     };
-    // const res = await client.get<number>('/meme/list', {
-    // 	params: queryParams
-    // });
-    // if (checkResult(res)) {
-    //   dataList.value = res.data?.list;
-    //   total.value = res.data?.total;
-    // }
-    // loading.value = false;
+    
 		createReactiveRequest(
 	    {
 	      url: '/meme/list',

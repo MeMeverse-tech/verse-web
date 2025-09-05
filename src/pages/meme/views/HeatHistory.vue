@@ -36,12 +36,7 @@
             </p>
           </div>
           <!-- <img :src="item.imageList" alt="" class="w-ful rounded-2xl" /> -->
-          <img
-            src="https://pbs.twimg.com/media/GzLh5YEW0AAMMws?format=jpg&name=medium"
-            alt=""
-            srcset=""
-            class="rounded-2xl"
-          />
+          <img v-if="!isEmpty(item.imageList)" :src="item.imageList" class="rounded-2xl" />
         </div>
       </div>
     </div>
@@ -51,7 +46,7 @@
 import type { HeatInfo } from '@/const/model/heatInfo'
 import type { PageRequest, PageResponse } from '@/const/model/page'
 import { checkResult, client } from '@/utils/client'
-import { formatTime } from '@/utils/string'
+import { formatTime, isEmpty } from '@/utils/string'
 import { onMounted, onUnmounted, shallowReactive } from 'vue'
 
 const props = defineProps<{
@@ -84,10 +79,12 @@ onMounted(async () => {
   const result = await request<PageResponse<HeatInfo>>({
     url: `/meme/heat/history`,
     params,
+    requireToken: false,
   })
   if (checkResult(result)) {
     state.data = result.data.list
   }
+  ;``
 })
 
 onUnmounted(() => {

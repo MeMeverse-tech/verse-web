@@ -260,7 +260,6 @@ defineExpose({
 <style scoped>
 .swiper-container {
   width: 100%;
-  overflow: hidden;
   position: relative;
 }
 

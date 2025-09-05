@@ -14,12 +14,12 @@
         <div class="progress-num">
           <div class="progress">
             <label>Votes</label>
-            <el-progress class="progress-vote" :percentage="10.33" :stroke-width="8" />
+            <el-progress class="progress-vote" :percentage="data?.vote || 0" :stroke-width="8" />
           </div>
 
           <div class="progress">
             <label>Heat</label>
-            <el-progress class="progress-heat" :percentage="60.33" :stroke-width="8" />
+            <el-progress class="progress-heat" :percentage="data?.heat || 0" :stroke-width="8" />
           </div>
         </div>
       </div>
