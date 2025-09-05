@@ -3,7 +3,7 @@ import { client } from './utils/client'
 </script>
 
 <template>
-  <Layout style="--el-color-primary: #fdc91a">
+  <Layout class="app">
     <template #header>
       <Header />
     </template>
@@ -15,3 +15,10 @@ import { client } from './utils/client'
     </template>
   </Layout>
 </template>
+
+<style lang="scss" scoped>
+.app {
+  --el-color-primary: #fcc819;
+  --el-mask-color: rgba(255, 255, 255, 0.6);
+}
+</style>
