@@ -35,6 +35,9 @@ export const useSessionStore = defineStore('login', () => {
   const walletStore = useWalletStore()
   const { account } = storeToRefs(walletStore)
   const current = ref<Session | null>(null)
+  const isLogin = computed(() => {
+    return current?.value?.user
+  })
 
   const loginSuccessCallbacks: Array<() => void> = []
 
@@ -58,15 +61,18 @@ export const useSessionStore = defineStore('login', () => {
       return
     }
     try {
+      let session: Session
       let token = tokenManager.get(newAccount)
       if (token) {
-        setUpToken(token)
-        current.value = await getUser(token)
+        client.setToken(token)
+        let user = await getUser()
+        session = { user, token }
       } else {
-        const session = await retrieveAuth()
-        current.value = session
-        setUpToken(session.token)
+        session = await retrieveAuth()
+        client.setToken(session.token)
       }
+      current.value = session
+      setUpToken(session.token)
     } catch (error) {
       logout()
       throw error
@@ -110,9 +116,8 @@ export const useSessionStore = defineStore('login', () => {
    * @param token 登陆token
    * @returns User
    */
-  async function getUser(token: string): Promise<Session> {
-    const result = await client.post<User>('/user/info')
-    return { user: result.data, token }
+  async function getUser(): Promise<User> {
+    return (await client.post<User>('/user/info')).data
   }
 
   /**
@@ -142,7 +147,6 @@ export const useSessionStore = defineStore('login', () => {
     set: (value: string, address?: string) => {
       const key = tokenManager.getKey(address)
       localStorage.setItem(key, value)
-      client.setToken(value)
     },
     clear: () => {
       localStorage.removeItem(`${STORE_TOKEN_KEY}${account.value}`)
@@ -152,5 +156,5 @@ export const useSessionStore = defineStore('login', () => {
       client.clearToken()
     },
   }
-  return { onLoginSuccess, current }
+  return { onLoginSuccess, current, isLogin }
 })

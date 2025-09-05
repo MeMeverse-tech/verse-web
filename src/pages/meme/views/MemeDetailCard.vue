@@ -65,10 +65,11 @@
     <meme-vote-button v-if="isLogin">
       <template #default="{ onVote, isVoting }">
         <div
-          class="flex justify-center items-center gap-1 bg-[#FDC91A] text-[16px] sm:h-[52px] rounded-full text-[#111]"
+          class="flex cursor-pointer justify-center items-center gap-1 bg-[#FDC91A] text-[16px] sm:h-[52px] rounded-full text-[#111]"
+          @click="onVote"
         >
           <svg-icon icon-class="meme-detail-vote" />
-          <span>Vote(2/3)</span>
+          <span>Vote({{ voteInfo.left }}/{{ voteInfo.total }})</span>
         </div>
       </template>
     </meme-vote-button>
@@ -77,17 +78,19 @@
 <script setup lang="ts">
 import type { MemeDetail } from '@/const/model/meme'
 import { useSessionStore } from '@/stores/session'
+import { useUserStore } from '@/stores/user'
 import { formatAddress, isEmpty } from '@/utils/string'
-import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
+import { onMounted } from 'vue'
 
-const isLogin = computed(() => {
-  const sessoin = useSessionStore()
-  return !!sessoin.current?.user
-})
+const { isLogin } = storeToRefs(useSessionStore())
+const { voteInfo } = storeToRefs(useUserStore())
 
 defineProps<{
   meme?: MemeDetail
 }>()
+
+onMounted(() => {})
 
 const openUrl = (url?: string) => {
   window.open(url, '_blank')
