@@ -1,5 +1,5 @@
 <template>
-  <div class="banner-section">
+  <div class="banner-section" v-if="dataList.length > 0">
     <Swiper
     	containerClass="swiper-banner"
       :height="203"
@@ -15,28 +15,68 @@
       :spaceBetween="10"
       :slidesPerView="1"
       @slide-change="handleSlideChange"
-      :slides="bannerList"
+      :slides="dataList"
     >      
     </Swiper>
   </div>
 </template>
 <script setup lang="ts">
-import { ref } from 'vue';
-import { SwiperSlide } from 'swiper/vue';
+import { ref, onMounted } from 'vue';
 import  bannerUrl from '@/assets/images/banner.png';
+import { client, checkResult } from '@/utils/client';
+
+const { createReactiveRequest } = client.bindComponent()
 
 // 轮播数据
-const bannerList = ref([
-  { image: bannerUrl, title: '轮播图1', link: "https://www.baidu.com" },
-  { image: bannerUrl, title: '轮播图2', link: 'https://www.baidu.com'},
-  { image: bannerUrl, title: '轮播图3', link: 'https://www.baidu.com' },
-  { image: bannerUrl, title: '轮播图3', link: 'https://www.baidu.com' }
-]);
+const dataList = ref([]);
+const loading = ref(false);
+
+interface SlideData {
+  image: string
+  id: number | string
+  link: string
+  linkTarget: string
+}
 
 // 监听轮播切换
 const handleSlideChange = (index: number) => {
   console.log('当前轮播索引：', index);
 };
+
+function getData() {
+  loading.value = true;
+  
+  createReactiveRequest(
+    {
+      url: '/config/slide',
+      method: 'GET',
+      requireToken: false,
+    },
+    (response) => {
+      if (checkResult(response)) {
+        dataList.value = parseData(response.data);
+      }
+      loading.value = false;
+    }
+  )
+}
+
+
+function parseData(arr: any[]): SlideData[] {
+  return arr.map((item: any) => {
+    const parsedItem = {
+      image: item.picture,
+      id: item.id,
+      link: item.url,
+      linkTarget: '_self',
+    }
+    return parsedItem;
+  })
+}
+
+onMounted(()=>{
+  getData();
+});
 </script>
 
 <style scoped lang="scss">
@@ -52,6 +92,12 @@ const handleSlideChange = (index: number) => {
     background-origin: border-box;
     background-clip: padding-box, border-box;
     padding: 4px;
+  }
+  .slide-content {
+    height: 203px;
+  }
+  .slide-image {
+    border-radius: 32px;
   }
 }
 </style>
