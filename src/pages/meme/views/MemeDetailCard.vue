@@ -62,7 +62,7 @@
       </div>
     </div>
     <p class="text-[16px] leading-[160%]">{{ meme?.memeDesc }}</p>
-    <meme-vote-button>
+    <meme-vote-button v-if="isLogin">
       <template #default="{ onVote, isVoting }">
         <div
           class="flex justify-center items-center gap-1 bg-[#FDC91A] text-[16px] sm:h-[52px] rounded-full text-[#111]"
@@ -76,8 +76,15 @@
 </template>
 <script setup lang="ts">
 import type { MemeDetail } from '@/const/model/meme'
-import { formatAddress, isEmpty, truncateInMiddle } from '@/utils/string'
-import { open } from 'fs'
+import { useSessionStore } from '@/stores/session'
+import { formatAddress, isEmpty } from '@/utils/string'
+import { computed } from 'vue'
+
+const isLogin = computed(() => {
+  const sessoin = useSessionStore()
+  return !!sessoin.current?.user
+})
+
 defineProps<{
   meme?: MemeDetail
 }>()

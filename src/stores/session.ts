@@ -126,7 +126,7 @@ export const useSessionStore = defineStore('login', () => {
   }
 
   function setUpToken(newToken: string) {
-    tokenManager.set(newToken)
+    tokenManager.set(newToken, account.value ?? undefined)
     loginSuccessCallbacks.forEach((callback) => callback())
   }
 

@@ -41,6 +41,7 @@ onMounted(async () => {
   const result = await request<MemeDetail>({
     url: `meme/${props.id}`,
     method: 'GET',
+    requireToken: false,
   })
   console.log(result)
   if (checkResult(result)) {
