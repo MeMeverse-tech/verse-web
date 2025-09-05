@@ -1,7 +1,8 @@
 <template>
   <div class="meme-detail-box text-white flex-col">
     <h1>Vote History</h1>
-    <div>
+    <Loading v-if="loading" />
+    <div v-else>
       <div class="grid grid-cols-3 px-3 text-[rgba(255,255,255,0.6)] h-[26px]">
         <span>User</span>
         <span class="text-center">Num</span>
@@ -24,11 +25,12 @@
 import type { PageResponse } from '@/const/model/page'
 import { checkResult, client } from '@/utils/client'
 import { formatAddress, formatTime } from '@/utils/string'
-import { onMounted, onUnmounted, shallowReactive } from 'vue'
+import { onMounted, onUnmounted, ref, shallowReactive } from 'vue'
 
 const props = defineProps<{
   memeId: number
 }>()
+const loading = ref(false)
 const { request, unmount } = client.bindComponent()
 const params = shallowReactive({
   memeId: props.memeId,
@@ -49,6 +51,7 @@ interface Item {
 }
 
 onMounted(async () => {
+  loading.value = true
   const result = await request<PageResponse<Item>>({
     url: `/meme/vote/history`,
     params,
@@ -58,6 +61,7 @@ onMounted(async () => {
   if (checkResult(result)) {
     state.data = result.data.list
   }
+  loading.value = false
 })
 
 onUnmounted(() => {

@@ -27,7 +27,7 @@ declare module 'vue' {
     Footer: typeof import('./src/components/Footer.vue')['default']
     Header: typeof import('./src/components/Header.vue')['default']
     Layout: typeof import('./src/components/Layout.vue')['default']
-    Loading: typeof import('./src/components/ui/Loading/index.vue')['default']
+    Loading: typeof import('./src/components/ui/Loading.vue')['default']
     MemeTwitterPostButton: typeof import('./src/components/MemeTwitterPostButton.vue')['default']
     MemeVoteButton: typeof import('./src/components/MemeVoteButton.vue')['default']
     NextIcon: typeof import('./src/components/ui/Pagination/NextIcon.vue')['default']
